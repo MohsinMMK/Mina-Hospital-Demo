@@ -76,7 +76,7 @@ src/
 │   └── site.ts                # Site configuration
 ├── hooks/
 ├── types/
-└── middleware.ts              # Auth middleware
+└── proxy.ts                   # Auth proxy (replaces middleware)
 ```
 
 ## Commands

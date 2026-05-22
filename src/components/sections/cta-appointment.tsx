@@ -12,8 +12,8 @@ export function CTAAppointment() {
     <section className="py-20 bg-[#3b82f6] relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#f4b942]/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#f4b942]/10 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -22,7 +22,7 @@ export function CTAAppointment() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+            className="text-white/80 font-semibold text-sm uppercase tracking-wider"
           >
             Get Started Today
           </motion.span>
@@ -35,7 +35,7 @@ export function CTAAppointment() {
           >
             Ready to Experience
             <br />
-            <span className="text-[#f4b942]">Quality Healthcare?</span>
+            <span className="text-white">Quality Healthcare?</span>
           </motion.h2>
 
           <motion.p

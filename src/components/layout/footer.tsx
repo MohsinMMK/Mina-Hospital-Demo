@@ -20,7 +20,6 @@ const quickLinks = [
   { name: "Find a Doctor", href: "/doctors" },
   { name: "Locations", href: "/locations" },
   { name: "Contact Us", href: "/contact" },
-  { name: "Careers", href: "/careers" },
 ]
 
 const services = [
@@ -35,10 +34,7 @@ const services = [
 const patientResources = [
   { name: "Book Appointment", href: "/book-appointment" },
   { name: "Patient Portal", href: "/login" },
-  { name: "Health Blog", href: "/blog" },
-  { name: "FAQs", href: "/faq" },
   { name: "Insurance & Billing", href: "/billing" },
-  { name: "Medical Tourism", href: "/medical-tourism" },
 ]
 
 export function Footer() {
@@ -241,21 +237,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Legal Links */}
-        <div className="mt-6 pt-6 border-t border-gray-700 flex flex-wrap justify-center gap-4 text-sm text-gray-400">
-          <Link href="/privacy-policy" className="hover:text-white transition-colors">
-            Privacy Policy
-          </Link>
-          <Link href="/terms-of-service" className="hover:text-white transition-colors">
-            Terms of Service
-          </Link>
-          <Link href="/disclaimer" className="hover:text-white transition-colors">
-            Medical Disclaimer
-          </Link>
-          <Link href="/sitemap" className="hover:text-white transition-colors">
-            Sitemap
-          </Link>
-        </div>
+
       </div>
     </footer>
   )

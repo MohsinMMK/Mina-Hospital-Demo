@@ -1,79 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import {
-  Heart,
-  Bone,
-  Baby,
-  Brain,
-  Stethoscope,
-  Syringe,
-  Eye,
-  Activity,
-  ArrowRight,
-} from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { motion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
+import { getFeaturedServices } from "@/lib/data/services"
 
-const services = [
-  {
-    icon: Heart,
-    name: "Cardiology",
-    description: "Comprehensive heart care with advanced diagnostic and treatment facilities",
-    href: "/services/cardiology",
-    color: "bg-red-50 text-red-600",
-  },
-  {
-    icon: Bone,
-    name: "Orthopedics",
-    description: "Expert bone and joint care including surgery and rehabilitation",
-    href: "/services/orthopedics",
-    color: "bg-blue-50 text-blue-600",
-  },
-  {
-    icon: Baby,
-    name: "Obstetrics & Gynecology",
-    description: "Complete women's health services from pregnancy to menopause",
-    href: "/services/obstetrics-gynecology",
-    color: "bg-pink-50 text-pink-600",
-  },
-  {
-    icon: Brain,
-    name: "Neurology",
-    description: "Specialized care for brain, spine and nervous system disorders",
-    href: "/services/neurology",
-    color: "bg-purple-50 text-purple-600",
-  },
-  {
-    icon: Stethoscope,
-    name: "General Medicine",
-    description: "Primary healthcare and internal medicine for all age groups",
-    href: "/services/general-medicine",
-    color: "bg-green-50 text-green-600",
-  },
-  {
-    icon: Syringe,
-    name: "General Surgery",
-    description: "Advanced surgical procedures with minimal invasive techniques",
-    href: "/services/general-surgery",
-    color: "bg-orange-50 text-orange-600",
-  },
-  {
-    icon: Eye,
-    name: "Ophthalmology",
-    description: "Complete eye care including LASIK and cataract surgery",
-    href: "/services/ophthalmology",
-    color: "bg-cyan-50 text-cyan-600",
-  },
-  {
-    icon: Activity,
-    name: "Emergency Care",
-    description: "24/7 emergency services with rapid response team",
-    href: "/emergency",
-    color: "bg-red-50 text-red-600",
-  },
-]
+const services = getFeaturedServices(8)
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -100,7 +34,7 @@ export function ServicesOverview() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+            className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
           >
             Our Specialities
           </motion.span>
@@ -141,13 +75,13 @@ export function ServicesOverview() {
                     >
                       <service.icon className="h-7 w-7" />
                     </div>
-                    <h3 className="font-semibold text-lg text-[#2853aa] mb-2 group-hover:text-[#14b8a6] transition-colors">
+                    <h3 className="font-semibold text-lg text-[#2853aa] mb-2 group-hover:text-[#3b82f6] transition-colors">
                       {service.name}
                     </h3>
                     <p className="text-gray-600 text-sm mb-4">
                       {service.description}
                     </p>
-                    <span className="text-[#2853aa] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all group-hover:text-[#14b8a6]">
+                    <span className="text-[#2853aa] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all group-hover:text-[#3b82f6]">
                       Learn More
                       <ArrowRight className="h-4 w-4" />
                     </span>

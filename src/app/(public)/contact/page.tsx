@@ -1,13 +1,11 @@
 import { Metadata } from "next"
-import Link from "next/link"
-import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from "lucide-react"
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
 import { siteConfig } from "@/config/site"
+
+import { ContactForm } from "./contact-form"
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -21,7 +19,7 @@ export default function ContactPage() {
       <section className="relative py-20 bg-[#3b82f6]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Contact Us
             </span>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
@@ -95,7 +93,7 @@ export default function ContactPage() {
                       <h3 className="font-semibold text-[#2853aa] mb-1">Email</h3>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-gray-600 hover:text-[#f4b942] transition-colors"
+                        className="text-gray-600 hover:text-[#3b82f6] transition-colors"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -159,43 +157,7 @@ export default function ContactPage() {
                     Fill out the form below and we&apos;ll get back to you as soon as possible.
                   </p>
 
-                  <form className="space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Full Name *</Label>
-                        <Input id="name" placeholder="Your name" required />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Phone Number *</Label>
-                        <Input id="phone" type="tel" placeholder="Your phone number" required />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address *</Label>
-                      <Input id="email" type="email" placeholder="your.email@example.com" required />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="subject">Subject *</Label>
-                      <Input id="subject" placeholder="How can we help you?" required />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Message *</Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Please describe your inquiry in detail..."
-                        rows={5}
-                        required
-                      />
-                    </div>
-
-                    <Button type="submit" size="lg" className="w-full sm:w-auto">
-                      <Send className="h-4 w-4 mr-2" />
-                      Send Message
-                    </Button>
-                  </form>
+                  <ContactForm />
                 </CardContent>
               </Card>
             </div>
@@ -207,7 +169,7 @@ export default function ContactPage() {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider">
+            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
               Our Locations
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mt-3 mb-4">

@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import Link from "next/link"
+import { redirect } from "next/navigation"
 import {
   Calendar,
   FileText,
@@ -11,60 +12,42 @@ import {
   AlertCircle,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { getFirstName, getPortalUser, type PatientProfile } from "@/lib/portal/user"
+import { isSupabaseConfigured } from "@/lib/supabase/config"
+import { createClient } from "@/lib/supabase/server"
+import type { Tables } from "@/types/database"
 
 export const metadata: Metadata = {
   title: "Dashboard",
   description: "Manage your appointments, medical records, and healthcare journey.",
 }
 
-// Sample data - In production, this would come from Supabase
-const upcomingAppointments = [
-  {
-    id: 1,
-    doctor: "Dr. Rajesh Kumar",
-    specialty: "Cardiology",
-    date: "Jan 15, 2026",
-    time: "10:00 AM",
-    type: "Follow-up",
-    status: "confirmed",
-    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=100&h=100&q=80",
-  },
-  {
-    id: 2,
-    doctor: "Dr. Meera Patel",
-    specialty: "Pediatrics",
-    date: "Jan 20, 2026",
-    time: "2:30 PM",
-    type: "Consultation",
-    status: "pending",
-    image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=100&h=100&q=80",
-  },
-]
+type AppointmentRow = Pick<
+  Tables<"appointments">,
+  "id" | "doctor_id" | "department_id" | "appointment_date" | "appointment_time" | "type" | "status"
+>
 
-const recentRecords = [
-  {
-    id: 1,
-    title: "Blood Test Report",
-    date: "Jan 5, 2026",
-    type: "Lab Report",
-  },
-  {
-    id: 2,
-    title: "ECG Report",
-    date: "Dec 28, 2025",
-    type: "Diagnostic",
-  },
-  {
-    id: 3,
-    title: "Prescription",
-    date: "Dec 28, 2025",
-    type: "Prescription",
-  },
-]
+type DoctorRow = Pick<Tables<"doctors">, "id" | "name" | "image_url" | "department_id">
+type DepartmentRow = Pick<Tables<"departments">, "id" | "name">
+type MedicalRecordRow = Pick<Tables<"medical_records">, "id" | "title" | "record_type" | "created_at">
+
+type DashboardAppointment = AppointmentRow & {
+  doctorName: string
+  specialty: string
+  imageUrl: string | null
+}
+
+type DashboardData = {
+  portalUser: ReturnType<typeof getPortalUser>
+  hasPatientProfile: boolean
+  upcomingAppointments: DashboardAppointment[]
+  recentRecords: MedicalRecordRow[]
+  unreadMessages: number
+}
 
 const quickActions = [
   { name: "Book Appointment", href: "/appointments/new", icon: Calendar },
@@ -73,43 +56,219 @@ const quickActions = [
   { name: "Pay Bills", href: "/billing", icon: CreditCard },
 ]
 
-export default function DashboardPage() {
+function formatDate(date: string) {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(`${date}T00:00:00`))
+}
+
+function formatTime(time: string) {
+  const [hourValue, minuteValue] = time.split(":")
+  const hour = Number(hourValue)
+  const minute = Number(minuteValue)
+
+  if (Number.isNaN(hour) || Number.isNaN(minute)) {
+    return time
+  }
+
+  return new Intl.DateTimeFormat("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(2026, 0, 1, hour, minute))
+}
+
+function formatStatus(status: string) {
+  return status.replaceAll("_", " ")
+}
+
+function getStatusVariant(status: string) {
+  if (["confirmed", "scheduled", "completed"].includes(status.toLowerCase())) {
+    return "success" as const
+  }
+
+  if (["pending", "requested"].includes(status.toLowerCase())) {
+    return "warning" as const
+  }
+
+  return "outline" as const
+}
+
+function getInitials(name: string) {
+  const source = name.replace(/^Dr\.\s+/i, "").trim() || "Doctor"
+  const parts = source.split(/\s+/)
+
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+  }
+
+  return source.slice(0, 2).toUpperCase()
+}
+
+async function getDashboardData(): Promise<DashboardData> {
+  if (!isSupabaseConfigured()) {
+    return {
+      portalUser: getPortalUser(null, null),
+      hasPatientProfile: false,
+      upcomingAppointments: [],
+      recentRecords: [],
+      unreadMessages: 0,
+    }
+  }
+
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect("/login")
+  }
+
+  const { data: patient } = await supabase
+    .from("patients")
+    .select("id, user_id, full_name, phone, email")
+    .eq("user_id", user.id)
+    .maybeSingle()
+
+  const patientProfile = patient as PatientProfile | null
+  const portalUser = getPortalUser(user, patientProfile)
+
+  if (!patientProfile) {
+    return {
+      portalUser,
+      hasPatientProfile: false,
+      upcomingAppointments: [],
+      recentRecords: [],
+      unreadMessages: 0,
+    }
+  }
+
+  const today = new Date().toISOString().slice(0, 10)
+  const [{ data: appointmentRows }, { data: recordRows }, { count: unreadMessages }] =
+    await Promise.all([
+      supabase
+        .from("appointments")
+        .select("id, doctor_id, department_id, appointment_date, appointment_time, type, status")
+        .eq("patient_id", patientProfile.id)
+        .gte("appointment_date", today)
+        .order("appointment_date", { ascending: true })
+        .order("appointment_time", { ascending: true })
+        .limit(3),
+      supabase
+        .from("medical_records")
+        .select("id, title, record_type, created_at")
+        .eq("patient_id", patientProfile.id)
+        .order("created_at", { ascending: false })
+        .limit(3),
+      supabase
+        .from("messages")
+        .select("id", { count: "exact", head: true })
+        .eq("receiver_id", patientProfile.id)
+        .eq("is_read", false),
+    ])
+
+  const appointments = (appointmentRows ?? []) as AppointmentRow[]
+  const recentRecords = (recordRows ?? []) as MedicalRecordRow[]
+  const doctorIds = Array.from(
+    new Set(appointments.map((appointment) => appointment.doctor_id).filter(Boolean))
+  ) as string[]
+  const appointmentDepartmentIds = appointments
+    .map((appointment) => appointment.department_id)
+    .filter(Boolean) as string[]
+
+  const { data: doctorRows } = doctorIds.length
+    ? await supabase
+        .from("doctors")
+        .select("id, name, image_url, department_id")
+        .in("id", doctorIds)
+    : { data: [] }
+
+  const doctors = (doctorRows ?? []) as DoctorRow[]
+  const doctorDepartmentIds = doctors
+    .map((doctor) => doctor.department_id)
+    .filter(Boolean) as string[]
+  const departmentIds = Array.from(new Set([...appointmentDepartmentIds, ...doctorDepartmentIds]))
+
+  const { data: departmentRows } = departmentIds.length
+    ? await supabase.from("departments").select("id, name").in("id", departmentIds)
+    : { data: [] }
+
+  const doctorMap = new Map(doctors.map((doctor) => [doctor.id, doctor]))
+  const departmentMap = new Map(
+    ((departmentRows ?? []) as DepartmentRow[]).map((department) => [department.id, department.name])
+  )
+
+  return {
+    portalUser,
+    hasPatientProfile: true,
+    upcomingAppointments: appointments.map((appointment) => {
+      const doctor = appointment.doctor_id ? doctorMap.get(appointment.doctor_id) : null
+      const specialty =
+        (appointment.department_id ? departmentMap.get(appointment.department_id) : null) ??
+        (doctor?.department_id ? departmentMap.get(doctor.department_id) : null) ??
+        "General Consultation"
+
+      return {
+        ...appointment,
+        doctorName: doctor?.name ?? "MINA Care Team",
+        specialty,
+        imageUrl: doctor?.image_url ?? null,
+      }
+    }),
+    recentRecords,
+    unreadMessages: unreadMessages ?? 0,
+  }
+}
+
+export default async function DashboardPage() {
+  const data = await getDashboardData()
+
   return (
     <div className="space-y-8">
-      {/* Welcome Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#2853aa]">Welcome back, John!</h1>
+          <h1 className="text-2xl font-bold text-[#2853aa]">
+            Welcome back, {getFirstName(data.portalUser.name)}!
+          </h1>
           <p className="text-muted-foreground">
             Here&apos;s an overview of your healthcare activity
           </p>
         </div>
         <Button asChild>
           <Link href="/appointments/new">
-            <Calendar className="h-4 w-4 mr-2" />
+            <Calendar className="mr-2 h-4 w-4" aria-hidden="true" />
             Book Appointment
           </Link>
         </Button>
       </div>
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {!data.hasPatientProfile ? (
+        <Card className="border-[#2853aa]/20 bg-[#2853aa]/5">
+          <CardContent className="p-4 text-sm text-[#2853aa]">
+            Patient profile details are not linked yet. Dashboard will show appointments,
+            records, and messages once your portal profile is connected.
+          </CardContent>
+        </Card>
+      ) : null}
+
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {quickActions.map((action) => (
           <Link key={action.name} href={action.href}>
-            <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 flex flex-col items-center text-center">
-                <div className="w-12 h-12 bg-[#2853aa]/10 rounded-xl flex items-center justify-center mb-3">
-                  <action.icon className="h-6 w-6 text-[#2853aa]" />
+            <Card className="h-full cursor-pointer transition-shadow hover:shadow-md">
+              <CardContent className="flex flex-col items-center p-4 text-center">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2853aa]/10">
+                  <action.icon className="h-6 w-6 text-[#2853aa]" aria-hidden="true" />
                 </div>
-                <span className="font-medium text-sm">{action.name}</span>
+                <span className="text-sm font-medium">{action.name}</span>
               </CardContent>
             </Card>
           </Link>
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
-        {/* Upcoming Appointments */}
+      <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -120,56 +279,58 @@ export default function DashboardPage() {
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/appointments">
                   View All
-                  <ArrowRight className="h-4 w-4 ml-1" />
+                  <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
             </CardHeader>
             <CardContent className="space-y-4">
-              {upcomingAppointments.length > 0 ? (
-                upcomingAppointments.map((appointment) => (
+              {data.upcomingAppointments.length > 0 ? (
+                data.upcomingAppointments.map((appointment) => (
                   <div
                     key={appointment.id}
-                    className="flex items-center gap-4 p-4 rounded-lg border bg-gray-50/50"
+                    className="flex items-center gap-4 rounded-lg border bg-gray-50/50 p-4"
                   >
                     <Avatar className="h-12 w-12">
-                      <AvatarImage src={appointment.image} />
-                      <AvatarFallback>{appointment.doctor.slice(4, 6)}</AvatarFallback>
+                      {appointment.imageUrl ? (
+                        <AvatarImage src={appointment.imageUrl} alt="" />
+                      ) : null}
+                      <AvatarFallback>{getInitials(appointment.doctorName)}</AvatarFallback>
                     </Avatar>
-                    <div className="flex-1 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <h4 className="font-medium truncate">{appointment.doctor}</h4>
+                        <h4 className="truncate font-medium">{appointment.doctorName}</h4>
                         <Badge
-                          variant={appointment.status === "confirmed" ? "success" : "warning"}
-                          className="shrink-0"
+                          variant={getStatusVariant(appointment.status)}
+                          className="shrink-0 capitalize"
                         >
-                          {appointment.status === "confirmed" ? (
-                            <CheckCircle className="h-3 w-3 mr-1" />
+                          {getStatusVariant(appointment.status) === "success" ? (
+                            <CheckCircle className="mr-1 h-3 w-3" aria-hidden="true" />
                           ) : (
-                            <AlertCircle className="h-3 w-3 mr-1" />
+                            <AlertCircle className="mr-1 h-3 w-3" aria-hidden="true" />
                           )}
-                          {appointment.status}
+                          {formatStatus(appointment.status)}
                         </Badge>
                       </div>
                       <p className="text-sm text-muted-foreground">{appointment.specialty}</p>
-                      <div className="flex items-center gap-4 mt-1 text-sm">
+                      <div className="mt-1 flex flex-wrap items-center gap-4 text-sm">
                         <span className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {appointment.date}
+                          <Calendar className="h-3 w-3" aria-hidden="true" />
+                          {formatDate(appointment.appointment_date)}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
-                          {appointment.time}
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          {formatTime(appointment.appointment_time)}
                         </span>
                       </div>
                     </div>
-                    <Button size="sm" variant="outline">
-                      View
+                    <Button size="sm" variant="outline" asChild>
+                      <Link href="/appointments">View</Link>
                     </Button>
                   </div>
                 ))
               ) : (
-                <div className="text-center py-8">
-                  <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <div className="py-8 text-center">
+                  <Calendar className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
                   <p className="text-muted-foreground">No upcoming appointments</p>
                   <Button className="mt-4" asChild>
                     <Link href="/appointments/new">Book Now</Link>
@@ -180,47 +341,54 @@ export default function DashboardPage() {
           </Card>
         </div>
 
-        {/* Recent Records & Messages */}
         <div className="space-y-6">
-          {/* Recent Records */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-base">Recent Records</CardTitle>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/medical-records">
-                  View All
-                </Link>
+                <Link href="/medical-records">View All</Link>
               </Button>
             </CardHeader>
             <CardContent className="space-y-3">
-              {recentRecords.map((record) => (
-                <div
-                  key={record.id}
-                  className="flex items-center justify-between py-2 border-b last:border-0"
-                >
-                  <div>
-                    <p className="font-medium text-sm">{record.title}</p>
-                    <p className="text-xs text-muted-foreground">{record.date}</p>
+              {data.recentRecords.length > 0 ? (
+                data.recentRecords.map((record) => (
+                  <div
+                    key={record.id}
+                    className="flex items-center justify-between border-b py-2 last:border-0"
+                  >
+                    <div>
+                      <p className="text-sm font-medium">{record.title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {formatDate(record.created_at.slice(0, 10))}
+                      </p>
+                    </div>
+                    <Badge variant="outline" className="text-xs capitalize">
+                      {formatStatus(record.record_type)}
+                    </Badge>
                   </div>
-                  <Badge variant="outline" className="text-xs">
-                    {record.type}
-                  </Badge>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="py-4 text-center text-sm text-muted-foreground">
+                  No recent medical records
+                </p>
+              )}
             </CardContent>
           </Card>
 
-          {/* Messages */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-base">Messages</CardTitle>
-              <Badge variant="secondary">2 New</Badge>
+              <Badge variant={data.unreadMessages > 0 ? "secondary" : "outline"}>
+                {data.unreadMessages} New
+              </Badge>
             </CardHeader>
             <CardContent>
-              <div className="text-center py-4">
-                <MessageSquare className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
+              <div className="py-4 text-center">
+                <MessageSquare className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
-                  You have 2 unread messages
+                  {data.unreadMessages > 0
+                    ? `You have ${data.unreadMessages} unread messages`
+                    : "No unread messages"}
                 </p>
                 <Button className="mt-3" size="sm" asChild>
                   <Link href="/messages">View Messages</Link>
@@ -229,19 +397,19 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
 
-          {/* Outstanding Bills */}
-          <Card className="bg-amber-50 border-amber-200">
+          <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-base flex items-center gap-2">
-                <CreditCard className="h-4 w-4" />
-                Outstanding Bills
+              <CardTitle className="flex items-center gap-2 text-base">
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                Billing
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-[#2853aa]">Rs. 2,500</p>
-              <p className="text-sm text-muted-foreground mb-3">Due by Jan 20, 2026</p>
-              <Button size="sm" className="w-full" asChild>
-                <Link href="/billing">Pay Now</Link>
+              <p className="text-sm text-muted-foreground">
+                Billing records are not connected to portal data yet.
+              </p>
+              <Button size="sm" className="mt-3 w-full" asChild>
+                <Link href="/billing">View Billing</Link>
               </Button>
             </CardContent>
           </Card>

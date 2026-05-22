@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
 import { Phone, Calendar, Clock, Shield, Award, Users } from "lucide-react"
 import { motion } from "framer-motion"
 

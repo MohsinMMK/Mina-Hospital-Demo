@@ -59,7 +59,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
         {/* Stethoscope */}
         <path
           d="M85 110 C85 115, 80 120, 80 130 C80 140, 90 145, 100 145 C110 145, 120 140, 120 130 C120 120, 115 115, 115 110"
-          stroke="#f4b942"
+          stroke="#3b82f6"
           strokeWidth="3"
           strokeLinecap="round"
           fill="none"
@@ -74,7 +74,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
         </path>
 
         {/* Stethoscope earpieces */}
-        <circle cx="85" cy="108" r="4" className="fill-[#f4b942]/40">
+        <circle cx="85" cy="108" r="4" className="fill-[#3b82f6]/40">
           <animate
             attributeName="opacity"
             values="0.4;0.7;0.4"
@@ -82,7 +82,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
             repeatCount="indefinite"
           />
         </circle>
-        <circle cx="115" cy="108" r="4" className="fill-[#f4b942]/40">
+        <circle cx="115" cy="108" r="4" className="fill-[#3b82f6]/40">
           <animate
             attributeName="opacity"
             values="0.4;0.7;0.4"
@@ -92,7 +92,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
         </circle>
 
         {/* Stethoscope chest piece */}
-        <circle cx="100" cy="148" r="6" className="fill-[#f4b942]/50">
+        <circle cx="100" cy="148" r="6" className="fill-[#3b82f6]/50">
           <animate
             attributeName="r"
             values="6;7;6"
@@ -109,7 +109,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
 
         {/* Medical cross on coat */}
         <g className="opacity-50">
-          <rect x="95" y="125" width="10" height="20" rx="1" fill="#f4b942">
+          <rect x="95" y="125" width="10" height="20" rx="1" fill="#3b82f6">
             <animate
               attributeName="opacity"
               values="0.5;0.8;0.5"
@@ -117,7 +117,7 @@ export function DoctorPlaceholder({ className }: DoctorPlaceholderProps) {
               repeatCount="indefinite"
             />
           </rect>
-          <rect x="90" y="130" width="20" height="10" rx="1" fill="#f4b942">
+          <rect x="90" y="130" width="20" height="10" rx="1" fill="#3b82f6">
             <animate
               attributeName="opacity"
               values="0.5;0.8;0.5"

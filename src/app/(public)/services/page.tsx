@@ -3,23 +3,6 @@
 import { useState, useMemo } from "react"
 import Link from "next/link"
 import { Search, X, Stethoscope } from "lucide-react"
-import {
-  Heart,
-  Bone,
-  Baby,
-  Brain,
-  Syringe,
-  Eye,
-  Activity,
-  Pill,
-  Microscope,
-  Scan,
-  Thermometer,
-  Ear,
-  ShieldCheck,
-  Waves,
-  FlaskConical,
-} from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -32,157 +15,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { siteConfig } from "@/config/site"
+import { getPublicServices, getServiceCategories } from "@/lib/data/services"
 
-const services = [
-  {
-    icon: Heart,
-    name: "Cardiology",
-    category: "Specialty",
-    specialty: "Cardiology", // Maps to doctor specialty
-    description: "Complete heart care including ECG, Echo, stress tests, angiography, and cardiac surgeries.",
-    href: "/services/cardiology",
-    features: ["ECG & Echo", "Angiography", "Pacemaker Implant", "Cardiac Rehab"],
-  },
-  {
-    icon: Bone,
-    name: "Orthopedics",
-    category: "Surgical",
-    specialty: "Orthopedics",
-    description: "Expert bone, joint, and spine care with advanced surgical and non-surgical treatments.",
-    href: "/services/orthopedics",
-    features: ["Joint Replacement", "Spine Surgery", "Sports Medicine", "Fracture Care"],
-  },
-  {
-    icon: Baby,
-    name: "Obstetrics & Gynecology",
-    category: "Specialty",
-    specialty: "Obstetrics & Gynecology",
-    description: "Complete women's healthcare from pregnancy care to menopause management.",
-    href: "/services/obstetrics-gynecology",
-    features: ["Prenatal Care", "Normal & C-Section Delivery", "Gynec Surgeries", "Infertility Treatment"],
-  },
-  {
-    icon: Brain,
-    name: "Neurology",
-    category: "Specialty",
-    specialty: "Neurosurgery", // Maps to Neurosurgery doctors
-    description: "Specialized care for brain, spine, and nervous system disorders.",
-    href: "/services/neurology",
-    features: ["Stroke Care", "Epilepsy Treatment", "Headache Clinic", "Movement Disorders"],
-  },
-  {
-    icon: Stethoscope,
-    name: "General Medicine",
-    category: "Primary Care",
-    specialty: "General Medicine",
-    description: "Primary healthcare and internal medicine for all age groups.",
-    href: "/services/general-medicine",
-    features: ["Health Checkups", "Diabetes Care", "Hypertension", "Infectious Diseases"],
-  },
-  {
-    icon: Syringe,
-    name: "General Surgery",
-    category: "Surgical",
-    specialty: "General Surgery",
-    description: "Advanced surgical procedures using minimally invasive techniques.",
-    href: "/services/general-surgery",
-    features: ["Laparoscopic Surgery", "Hernia Repair", "Appendectomy", "Gallbladder Surgery"],
-  },
-  {
-    icon: Eye,
-    name: "Ophthalmology",
-    category: "Specialty",
-    specialty: "Ophthalmology",
-    description: "Complete eye care including LASIK, cataract surgery, and retinal treatments.",
-    href: "/services/ophthalmology",
-    features: ["Cataract Surgery", "LASIK", "Glaucoma Treatment", "Retina Care"],
-  },
-  {
-    icon: Activity,
-    name: "Emergency Care",
-    category: "Emergency",
-    specialty: "Emergency Medicine",
-    description: "24/7 emergency services with rapid response team and ICU backup.",
-    href: "/emergency",
-    features: ["24/7 Availability", "Trauma Care", "ICU Support", "Ambulance Service"],
-  },
-  {
-    icon: Microscope,
-    name: "Pathology & Lab",
-    category: "Diagnostic",
-    specialty: null, // No specific doctor specialty
-    description: "State-of-the-art diagnostic laboratory with accurate and timely reports.",
-    href: "/services/pathology",
-    features: ["Blood Tests", "Histopathology", "Microbiology", "Biochemistry"],
-  },
-  {
-    icon: Scan,
-    name: "Radiology",
-    category: "Diagnostic",
-    specialty: null, // No specific doctor specialty
-    description: "Advanced imaging services including CT, MRI, X-ray, and ultrasound.",
-    href: "/services/radiology",
-    features: ["CT Scan", "MRI", "Digital X-Ray", "Ultrasound"],
-  },
-  {
-    icon: Thermometer,
-    name: "Pediatrics",
-    category: "Primary Care",
-    specialty: "Pediatrics",
-    description: "Specialized healthcare for infants, children, and adolescents.",
-    href: "/services/pediatrics",
-    features: ["Well Baby Clinic", "Vaccinations", "NICU", "Child Development"],
-  },
-  {
-    icon: Pill,
-    name: "Gastroenterology",
-    category: "Specialty",
-    specialty: "Gastroenterology",
-    description: "Comprehensive digestive system care and advanced endoscopic procedures.",
-    href: "/services/gastroenterology",
-    features: ["Endoscopy", "Colonoscopy", "Liver Care", "ERCP"],
-  },
-  {
-    icon: Waves,
-    name: "Nephrology",
-    category: "Specialty",
-    specialty: "Nephrology",
-    description: "Kidney disease management and dialysis services.",
-    href: "/services/nephrology",
-    features: ["Dialysis", "Kidney Transplant Support", "CKD Management", "Hypertension"],
-  },
-  {
-    icon: Ear,
-    name: "ENT",
-    category: "Specialty",
-    specialty: "ENT",
-    description: "Expert care for ear, nose, throat, and head & neck conditions.",
-    href: "/services/ent",
-    features: ["Hearing Tests", "Sinus Surgery", "Tonsillectomy", "Voice Disorders"],
-  },
-  {
-    icon: ShieldCheck,
-    name: "Dermatology",
-    category: "Specialty",
-    specialty: "Dermatology",
-    description: "Skin, hair, and nail care including cosmetic dermatology.",
-    href: "/services/dermatology",
-    features: ["Skin Diseases", "Hair Treatment", "Laser Therapy", "Cosmetic Procedures"],
-  },
-  {
-    icon: FlaskConical,
-    name: "Pulmonology",
-    category: "Specialty",
-    specialty: "Pulmonology",
-    description: "Respiratory care including asthma, COPD, and sleep disorders.",
-    href: "/services/pulmonology",
-    features: ["Asthma Care", "COPD Management", "Sleep Study", "Bronchoscopy"],
-  },
-]
-
-// Get unique categories
-const categories = [...new Set(services.map(s => s.category))].sort()
+const services = getPublicServices()
+const categories = getServiceCategories(services)
 
 export default function ServicesPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -222,7 +58,7 @@ export default function ServicesPage() {
       <section className="relative py-20 bg-[#3b82f6]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Services
             </span>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">

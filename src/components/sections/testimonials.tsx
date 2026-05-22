@@ -5,7 +5,6 @@ import Image from "next/image"
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
-import { Button } from "@/components/ui/button"
 
 const testimonials = [
   {
@@ -66,7 +65,7 @@ export function Testimonials() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+            className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
           >
             Testimonials
           </motion.span>

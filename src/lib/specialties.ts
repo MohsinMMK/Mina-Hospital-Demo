@@ -6,7 +6,6 @@ import {
   Stethoscope,
   Syringe,
   Eye,
-  Activity,
   Microscope,
   Scan,
   Thermometer,

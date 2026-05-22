@@ -36,7 +36,7 @@ export default function LocationsPage() {
       <section className="relative py-20 bg-[#3b82f6]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Locations
             </span>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">

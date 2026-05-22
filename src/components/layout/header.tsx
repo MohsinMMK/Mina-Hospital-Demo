@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, Phone, Clock, MapPin, X } from "lucide-react"
+import { Menu, Phone, Clock, MapPin } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -28,7 +28,6 @@ const navigation = [
   },
   { name: "Doctors", href: "/doctors" },
   { name: "Locations", href: "/locations" },
-  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ]
 

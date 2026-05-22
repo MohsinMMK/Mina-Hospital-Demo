@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { Star } from "lucide-react"
 
-import { Card, CardContent } from "@/components/ui/card"
+import { CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { DoctorImage } from "@/components/ui/doctor-image"
 import { Button } from "@/components/ui/button"
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button"
  * a doctor profile card consistently across the application.
  */
 export interface Doctor {
-  id: number
+  id: number | string
   name: string
   slug: string
   specialty: string
@@ -143,7 +143,7 @@ export function DoctorCard({ doctor, animated = false, animationDelay = 0 }: Doc
             className="w-full clay-button hover:text-white"
             asChild
           >
-            <Link href={`/book-appointment?doctor=${doctor.id}`}>
+            <Link href={`/book-appointment?doctor=${doctor.slug}`}>
               Book Appointment
             </Link>
           </Button>

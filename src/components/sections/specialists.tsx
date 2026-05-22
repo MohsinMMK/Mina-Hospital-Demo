@@ -5,89 +5,10 @@ import { ArrowRight } from "lucide-react"
 import { motion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
-import { DoctorCard, Doctor } from "@/components/shared/doctor-card"
+import { DoctorCard } from "@/components/shared/doctor-card"
+import { getFeaturedDoctors } from "@/lib/data/doctors"
 
-/**
- * Sample doctors data for the homepage.
- * In production, this would come from Supabase.
- * 
- * Note: The homepage showcases a curated selection of doctors.
- * For the full directory, users can navigate to /doctors.
- */
-const doctors: Doctor[] = [
-  {
-    id: 1,
-    name: "Dr. Rajesh Kumar",
-    slug: "dr-rajesh-kumar",
-    specialty: "Cardiology",
-    qualification: "MD, DM (Cardiology)",
-    experience: 20,
-    image: "",
-    rating: 4.9,
-    reviews: 128,
-    available: true,
-  },
-  {
-    id: 2,
-    name: "Dr. Priya Sharma",
-    slug: "dr-priya-sharma",
-    specialty: "Obstetrics & Gynecology",
-    qualification: "MS (OBG), DNB",
-    experience: 15,
-    image: "",
-    rating: 4.8,
-    reviews: 96,
-    available: true,
-  },
-  {
-    id: 3,
-    name: "Dr. Anil Reddy",
-    slug: "dr-anil-reddy",
-    specialty: "Orthopedics",
-    qualification: "MS (Ortho), Fellowship",
-    experience: 18,
-    image: "",
-    rating: 4.9,
-    reviews: 112,
-    available: true,
-  },
-  {
-    id: 4,
-    name: "Dr. Meera Patel",
-    slug: "dr-meera-patel",
-    specialty: "Pediatrics",
-    qualification: "MD (Pediatrics), DCH",
-    experience: 12,
-    image: "",
-    rating: 4.7,
-    reviews: 84,
-    available: true,
-  },
-  {
-    id: 5,
-    name: "Dr. Syed Ahmed",
-    slug: "dr-syed-ahmed",
-    specialty: "Neurology",
-    qualification: "DM Neurology, MBBS",
-    experience: 22,
-    image: "",
-    rating: 4.9,
-    reviews: 156,
-    available: true,
-  },
-  {
-    id: 6,
-    name: "Dr. Lakshmi Rao",
-    slug: "dr-lakshmi-rao",
-    specialty: "Dermatology",
-    qualification: "MD Dermatology",
-    experience: 14,
-    image: "",
-    rating: 4.8,
-    reviews: 92,
-    available: true,
-  },
-]
+const doctors = getFeaturedDoctors(6)
 
 /**
  * Specialists Section - Homepage component showcasing our doctors.
@@ -108,7 +29,7 @@ export function Specialists() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+              className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
             >
               Our Team
             </motion.span>

@@ -102,7 +102,7 @@ export function Stats() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+            className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
           >
             Our Numbers
           </motion.span>

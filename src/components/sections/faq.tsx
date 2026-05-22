@@ -65,7 +65,7 @@ export function FAQ() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="text-[#f4b942] font-semibold text-sm uppercase tracking-wider"
+              className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
             >
               FAQ
             </motion.span>
@@ -113,7 +113,7 @@ export function FAQ() {
                   value={`item-${index}`}
                   className="clay-card mb-6 border-none px-6 overflow-hidden"
                 >
-                  <AccordionTrigger className="text-left text-[#2853aa] hover:text-[#f4b942] hover:no-underline py-5">
+                  <AccordionTrigger className="text-left text-[#2853aa] hover:text-[#3b82f6] hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-600 pb-5">

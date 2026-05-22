@@ -51,7 +51,7 @@ export default function AboutPage() {
       <section className="relative py-20 bg-[#3b82f6]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               About MINA Hospitals
             </span>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
@@ -187,8 +187,8 @@ export default function AboutPage() {
       <section className="py-20 bg-[#3b82f6]">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
-              Our Vision
+            <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
+              Our Achievements
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
               Our Achievements
