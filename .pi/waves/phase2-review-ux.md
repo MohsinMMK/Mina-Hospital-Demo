@@ -1,0 +1,5 @@
+## Review
+- Correct: `bunx tsc --noEmit`, `bun lint`, `bun run build` pass. No build regression found.
+- Blocker: `src/app/(public)/book-appointment/book-appointment-client.tsx:258-265` doctor selection uses clickable `Card`/`div` with `onClick`, no native button/link, no `tabIndex`, no keyboard handler, no selected-state semantics. Keyboard users cannot select doctor, so booking flow blocks before form.
+- Blocker: `src/lib/validation/appointment.ts:40-44` required `age` uses `z.coerce.number()`. Empty/missing FormData value becomes `0` and passes `.min(0)`. Verified: `z.coerce.number().min(0).safeParse("")` returns success with `0`. Server accepts booking without age despite required field.
+- Blocker: `src/app/(public)/contact/actions.ts:33` creates Supabase server client with unchecked env; `src/lib/supabase/server.ts:9-11` requires `NEXT_PUBLIC_SUPABASE_URL` and anon key. Unlike auth actions, contact action has no `isSupabaseConfigured()` guard, so contact submit can throw instead of returning accessible error when Supabase env missing/placeholder.
