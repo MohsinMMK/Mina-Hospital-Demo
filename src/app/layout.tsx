@@ -1,19 +1,19 @@
 import type { Metadata } from "next"
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google"
+import { Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { siteConfig } from "@/config/site"
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-body",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 })
 
-const playfair = Playfair_Display({
-  variable: "--font-display",
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
 })
@@ -28,6 +28,11 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+  alternates: {
+    canonical: siteConfig.url,
+  },
+  applicationName: siteConfig.shortName,
+  category: "healthcare",
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -61,9 +66,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code",
-  },
 }
 
 export default function RootLayout({
@@ -77,7 +79,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body
-        className={`${plusJakarta.variable} ${playfair.variable} font-body antialiased min-h-screen flex flex-col`}
+        className={`${inter.variable} ${jetBrainsMono.variable} antialiased min-h-screen flex flex-col`}
       >
         {/* Skip to main content link for accessibility */}
         <a
@@ -109,6 +111,23 @@ export default function RootLayout({
               description: siteConfig.description,
               telephone: siteConfig.contact.phone,
               email: siteConfig.contact.email,
+              priceRange: "$$",
+              contactPoint: [
+                {
+                  "@type": "ContactPoint",
+                  telephone: siteConfig.contact.phone,
+                  contactType: "appointments",
+                  areaServed: "Hyderabad",
+                  availableLanguage: ["English", "Hindi", "Telugu"],
+                },
+                {
+                  "@type": "ContactPoint",
+                  telephone: siteConfig.contact.emergencyPhone,
+                  contactType: "emergency",
+                  areaServed: "Hyderabad",
+                  availableLanguage: ["English", "Hindi", "Telugu"],
+                },
+              ],
               address: siteConfig.locations.map((loc) => ({
                 "@type": "PostalAddress",
                 streetAddress: loc.address,
@@ -116,6 +135,25 @@ export default function RootLayout({
                 addressRegion: loc.state,
                 postalCode: loc.pincode,
                 addressCountry: "IN",
+              })),
+              location: siteConfig.locations.map((loc) => ({
+                "@type": "Hospital",
+                name: `${siteConfig.shortName} ${loc.name}`,
+                telephone: loc.phone,
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: loc.address,
+                  addressLocality: loc.city,
+                  addressRegion: loc.state,
+                  postalCode: loc.pincode,
+                  addressCountry: "IN",
+                },
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: loc.coordinates.lat,
+                  longitude: loc.coordinates.lng,
+                },
+                hasMap: loc.googleMapsUrl,
               })),
               openingHoursSpecification: {
                 "@type": "OpeningHoursSpecification",

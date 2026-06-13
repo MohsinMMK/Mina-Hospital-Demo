@@ -134,7 +134,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white border rounded-xl p-4 shadow-sm mb-6">
+            <div className="bg-white border rounded-3xl p-4 shadow-sm mb-6">
               <div className="flex flex-col gap-4">
                 {/* Search + Filters Row */}
                 <div className="flex flex-col lg:flex-row gap-3">
@@ -213,7 +213,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     {selectedSpecialty !== "all" && (
                       <Badge
                         variant="secondary"
-                        className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
                         onClick={() => setSelectedSpecialty("all")}
                       >
                         <span className="font-medium">Specialty:</span>
@@ -224,7 +224,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     {selectedExperience !== "all" && (
                       <Badge
                         variant="secondary"
-                        className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
                         onClick={() => setSelectedExperience("all")}
                       >
                         <span className="font-medium">Experience:</span>
@@ -235,7 +235,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     {searchQuery && (
                       <Badge
                         variant="secondary"
-                        className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
                         onClick={() => setSearchQuery("")}
                       >
                         <span className="font-medium">Search:</span>
@@ -261,8 +261,8 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     <button
                       key={doc.id}
                       type="button"
-                      className={`w-full cursor-pointer rounded-xl border bg-card p-4 text-left text-card-foreground shadow transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2853aa] focus-visible:ring-offset-2 ${
-                        isSelected ? "ring-2 ring-[#2853aa] shadow-md" : "hover:border-gray-300"
+                      className={`w-full cursor-pointer rounded-3xl border bg-card p-4 text-left text-card-foreground shadow transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a0b0d] focus-visible:ring-offset-2 ${
+                        isSelected ? "ring-2 ring-[#0a0b0d] shadow-md" : "hover:border-gray-300"
                       }`}
                       aria-pressed={isSelected}
                       aria-label={`Select ${doc.name}, ${doc.specialty}`}
@@ -288,7 +288,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                           </span>
                         </span>
                         {isSelected && (
-                          <CheckCircle className="h-5 w-5 text-[#2853aa] shrink-0" />
+                          <CheckCircle className="h-5 w-5 text-foreground shrink-0" />
                         )}
                       </span>
                     </button>
@@ -296,7 +296,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                 })}
               </div>
             ) : (
-              <div className="text-center py-12 bg-white rounded-xl border">
+              <div className="text-center py-12 bg-white rounded-3xl border">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <User className="h-8 w-8 text-gray-400" />
                 </div>
@@ -335,7 +335,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     setSelectedTime("")
                   }}
                   disabled={disabledDays}
-                  className="rounded-md border-0 scale-95 sm:scale-100 origin-top"
+                  className="rounded-xl border-0 scale-95 sm:scale-100 origin-top"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                               onClick={() => setSelectedTime(time)}
                               variant={selectedTime === time ? "default" : "outline"}
                               size="sm"
-                              className={`w-full text-xs ${selectedTime === time ? 'bg-[#3b82f6] hover:bg-[#2563eb]' : 'bg-white'}`}
+                              className={`w-full text-xs ${selectedTime === time ? 'bg-primary hover:bg-[#003ecc]' : 'bg-white'}`}
                             >
                               {time}
                             </Button>
@@ -403,7 +403,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
               </button>
 
               {/* Booking Summary */}
-              <div className="bg-gray-50 rounded-lg p-4 mb-6">
+              <div className="bg-gray-50 rounded-3xl p-4 mb-6">
                 <div className="flex items-center gap-4">
                   <DoctorImage
                     src={doctor.image}
@@ -442,10 +442,10 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                 {formState.message && (
                   <div
                     aria-live="polite"
-                    className={`mb-4 rounded-lg border p-3 text-sm ${
+                    className={`mb-4 rounded-3xl border p-3 text-sm ${
                       formState.status === "success"
                         ? "border-green-200 bg-green-50 text-green-700"
-                        : "border-red-200 bg-red-50 text-red-700"
+                        : "border-border bg-secondary text-foreground"
                     }`}
                   >
                     <p>{formState.message}</p>
@@ -477,7 +477,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                         aria-describedby={getFieldError("name") ? "name-error" : undefined}
                       />
                       {getFieldError("name") && (
-                        <p id="name-error" className="text-sm text-red-600">
+                        <p id="name-error" className="text-sm text-primary">
                           {getFieldError("name")}
                         </p>
                       )}
@@ -494,7 +494,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                         aria-describedby={getFieldError("phone") ? "phone-error" : undefined}
                       />
                       {getFieldError("phone") && (
-                        <p id="phone-error" className="text-sm text-red-600">
+                        <p id="phone-error" className="text-sm text-primary">
                           {getFieldError("phone")}
                         </p>
                       )}
@@ -513,7 +513,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                         aria-describedby={getFieldError("email") ? "email-error" : undefined}
                       />
                       {getFieldError("email") && (
-                        <p id="email-error" className="text-sm text-red-600">
+                        <p id="email-error" className="text-sm text-primary">
                           {getFieldError("email")}
                         </p>
                       )}
@@ -532,7 +532,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                         aria-describedby={getFieldError("age") ? "age-error" : undefined}
                       />
                       {getFieldError("age") && (
-                        <p id="age-error" className="text-sm text-red-600">
+                        <p id="age-error" className="text-sm text-primary">
                           {getFieldError("age")}
                         </p>
                       )}
@@ -550,7 +550,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                       aria-describedby={getFieldError("reason") ? "reason-error" : undefined}
                     />
                     {getFieldError("reason") && (
-                      <p id="reason-error" className="text-sm text-red-600">
+                      <p id="reason-error" className="text-sm text-primary">
                         {getFieldError("reason")}
                       </p>
                     )}
@@ -566,7 +566,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                             : "✓ Confirm Booking"
                       }
                       type="submit"
-                      color="bg-[#2853aa]"
+                      color="bg-[#0a0b0d]"
                       disabled={isPending || formState.status === "success"}
                       className="w-full sm:w-auto sm:min-w-[250px]"
                     />
@@ -587,7 +587,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
             Need help? Call us at{" "}
             <a
               href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-              className="text-[#2853aa] font-medium hover:underline"
+              className="text-foreground font-medium hover:underline"
             >
               {siteConfig.contact.phone}
             </a>

@@ -129,13 +129,13 @@ export function DoctorsDirectoryClient({
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-20 bg-[#3b82f6]">
+      <section className="relative py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Team
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Meet Our Expert Doctors
             </h1>
             <p className="text-gray-300 text-lg">
@@ -160,7 +160,7 @@ export function DoctorsDirectoryClient({
             resultsLabel="doctors found"
           />
           {isUsingFallback && (
-            <p className="mt-3 rounded-lg border border-[#3b82f6]/20 bg-white px-4 py-2 text-sm text-gray-600">
+            <p className="mt-3 rounded-3xl border border-border bg-white px-4 py-2 text-sm text-gray-600">
               Showing demo doctor profiles while live doctor data is unavailable.
             </p>
           )}
@@ -192,7 +192,7 @@ export function DoctorsDirectoryClient({
 
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mb-6">
+          <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mb-6">
             Can&apos;t Find the Right Doctor?
           </h2>
           <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">

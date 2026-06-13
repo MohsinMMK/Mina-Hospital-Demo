@@ -55,13 +55,13 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#3b82f6]">
+      <section className="relative py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Services
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Comprehensive Healthcare Under One Roof
             </h1>
             <p className="text-gray-300 text-lg">
@@ -75,7 +75,7 @@ export default function ServicesPage() {
       {/* Filters Section */}
       <section className="py-6 bg-gray-50 sticky top-16 z-40 border-b">
         <div className="container mx-auto px-4">
-          <div className="bg-white border rounded-xl p-4 shadow-sm">
+          <div className="bg-white border rounded-3xl p-4 shadow-sm">
             <div className="flex flex-col gap-4">
               {/* Search + Filters Row */}
               <div className="flex flex-col sm:flex-row gap-4">
@@ -133,7 +133,7 @@ export default function ServicesPage() {
                   {selectedCategory !== "all" && (
                     <Badge
                       variant="secondary"
-                      className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                      className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
                       onClick={() => setSelectedCategory("all")}
                     >
                       <span className="font-medium">Category:</span>
@@ -144,7 +144,7 @@ export default function ServicesPage() {
                   {searchQuery && (
                     <Badge
                       variant="secondary"
-                      className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                      className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
                       onClick={() => setSearchQuery("")}
                     >
                       <span className="font-medium">Search:</span>
@@ -177,14 +177,14 @@ export default function ServicesPage() {
                 >                  <Card className="h-full hover:shadow-lg transition-shadow duration-300 group cursor-pointer">
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-4">
-                        <div className="w-14 h-14 bg-[#2853aa]/10 rounded-xl flex items-center justify-center group-hover:bg-[#2853aa] transition-colors">
-                          <service.icon className="h-7 w-7 text-[#2853aa] group-hover:text-white transition-colors" />
+                        <div className="w-14 h-14 bg-secondary rounded-3xl flex items-center justify-center group-hover:bg-[#0a0b0d] transition-colors">
+                          <service.icon className="h-7 w-7 text-foreground group-hover:text-white transition-colors" />
                         </div>
                         <Badge variant="outline" className="text-xs">
                           {service.category}
                         </Badge>
                       </div>
-                      <h3 className="font-semibold text-xl text-[#3b82f6] mb-2 group-hover:text-[#3b82f6] transition-colors">
+                      <h3 className="font-semibold text-xl text-primary mb-2 group-hover:text-primary transition-colors">
                         {service.name}
                       </h3>
                       <p className="text-gray-600 text-sm mb-4">{service.description}</p>
@@ -221,7 +221,7 @@ export default function ServicesPage() {
       {/* CTA */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mb-6">
+          <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mb-6">
             Need Help Choosing a Service?
           </h2>
           <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">

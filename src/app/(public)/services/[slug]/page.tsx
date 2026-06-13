@@ -64,7 +64,7 @@ export default async function SpecialtyPage({
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#3b82f6]">
+      <section className="relative py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           {/* Back Button */}
           <Link 
@@ -83,7 +83,7 @@ export default async function SpecialtyPage({
               <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
                 Department
               </span>
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-2 mb-4">
+              <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-2 mb-4">
                 {specialty.name}
               </h1>
               <p className="text-gray-300 text-lg max-w-2xl">
@@ -100,7 +100,7 @@ export default async function SpecialtyPage({
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Description */}
             <div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#2853aa] mb-6">
+              <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-6">
                 About Our {specialty.name} Department
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
@@ -124,13 +124,13 @@ export default async function SpecialtyPage({
 
             {/* Key Features */}
             <div className="bg-gray-50 rounded-2xl p-8">
-              <h3 className="font-semibold text-xl text-[#2853aa] mb-6">
+              <h3 className="font-semibold text-xl text-foreground mb-6">
                 Key Features
               </h3>
               <ul className="space-y-4">
                 {specialty.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <span className="text-gray-700">{feature}</span>
                   </li>
                 ))}
@@ -145,7 +145,7 @@ export default async function SpecialtyPage({
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#2853aa] mb-4">
+              <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-4">
                 Our {specialty.name} Specialists
               </h2>
               <p className="text-gray-600 max-w-2xl mx-auto">
@@ -176,17 +176,17 @@ export default async function SpecialtyPage({
       {/* Procedures Section */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-[#2853aa] mb-8 text-center">
+          <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-8 text-center">
             Services & Procedures
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {specialty.procedures.map((procedure, index) => (
               <div 
                 key={index}
-                className="bg-gray-50 rounded-xl p-4 shadow-sm border hover:shadow-md transition-shadow"
+                className="bg-gray-50 rounded-3xl p-4 shadow-sm border hover:shadow-md transition-shadow"
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-lg ${specialty.color} flex items-center justify-center shrink-0`}>
+                  <div className={`w-10 h-10 rounded-3xl ${specialty.color} flex items-center justify-center shrink-0`}>
                     <Stethoscope className="h-5 w-5" />
                   </div>
                   <span className="font-medium text-gray-800">{procedure}</span>
@@ -205,7 +205,7 @@ export default async function SpecialtyPage({
               <div className={`w-16 h-16 rounded-full ${specialty.color} flex items-center justify-center mx-auto mb-6`}>
                 <IconComponent className="h-8 w-8" />
               </div>
-              <h2 className="font-display text-2xl font-bold text-[#2853aa] mb-4">
+              <h2 className="font-display text-2xl font-normal text-foreground mb-4">
                 {specialty.name} Services
               </h2>
               <p className="text-gray-600 mb-8">
@@ -226,9 +226,9 @@ export default async function SpecialtyPage({
       )}
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#3b82f6]">
+      <section className="py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">
+          <h2 className="font-display text-3xl md:text-4xl font-normal text-white mb-6">
             Ready to Get Expert {specialty.name} Care?
           </h2>
           <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">

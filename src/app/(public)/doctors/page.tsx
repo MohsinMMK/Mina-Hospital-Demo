@@ -13,7 +13,7 @@ export default async function DoctorsPage() {
       fallback={
         <div className="min-h-screen bg-gray-50 flex items-center justify-center">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2853aa] mx-auto mb-4" />
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0a0b0d] mx-auto mb-4" />
             <p className="text-gray-500">Loading doctors...</p>
           </div>
         </div>

@@ -1,110 +1,48 @@
-"use client"
-
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { motion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 import { getFeaturedServices } from "@/lib/data/services"
 
-const services = getFeaturedServices(8)
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-}
+const services = getFeaturedServices(6)
 
 export function ServicesOverview() {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider"
-          >
-            Our Specialities
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mt-3 mb-4"
-          >
-            Comprehensive Healthcare Services
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-gray-600 text-lg"
-          >
-            From primary care to advanced speciality treatments, we offer a wide range of
-            medical services to meet all your healthcare needs under one roof.
-          </motion.p>
+    <section className="section-pad bg-[#f7f7f7]">
+      <div className="container-page">
+        <div className="mb-16 max-w-3xl">
+          <span className="eyebrow">Our specialities</span>
+          <h2 className="font-display display-lg mt-5 text-foreground">
+            Comprehensive care, organized around clear patient needs.
+          </h2>
+          <p className="body-copy mt-5 text-lg">
+            From primary care to advanced speciality treatments, all core services sit under one calm, easy-to-navigate system.
+          </p>
         </div>
 
-        {/* Services Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {services.map((service) => (
-            <motion.div key={service.name} variants={itemVariants}>
-              <Link href={service.href}>
-                <div className="clay-card h-full group cursor-pointer p-6">
-                    <div
-                      className={`w-14 h-14 rounded-xl ${service.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <service.icon className="h-7 w-7" />
-                    </div>
-                    <h3 className="font-semibold text-lg text-[#2853aa] mb-2 group-hover:text-[#3b82f6] transition-colors">
-                      {service.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm mb-4">
-                      {service.description}
-                    </p>
-                    <span className="text-[#2853aa] text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all group-hover:text-[#3b82f6]">
-                      Learn More
-                      <ArrowRight className="h-4 w-4" />
-                    </span>
-                </div>
-              </Link>
-            </motion.div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <Link key={service.name} href={service.href} className="card-surface group block h-full animate-fade-in-up p-8 transition-shadow" style={{ animationDelay: `${index * 50}ms` }}>
+              <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
+                <service.icon className="h-7 w-7" />
+              </div>
+              <h3 className="text-xl font-semibold tracking-tight text-foreground">{service.name}</h3>
+              <p className="body-copy mt-3 text-sm">{service.description}</p>
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                Learn More <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
-        </motion.div>
+        </div>
 
-        {/* View All Button */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <Button size="lg" variant="outline" asChild>
+        <div className="mt-12">
+          <Button size="lg" variant="secondary" asChild>
             <Link href="/services">
               View All Services
-              <ArrowRight className="h-4 w-4 ml-2" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

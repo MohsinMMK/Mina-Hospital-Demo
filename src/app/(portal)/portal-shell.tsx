@@ -44,7 +44,7 @@ function UserAvatar({ portalUser, className }: { portalUser: PortalUser; classNa
   return (
     <Avatar className={className}>
       {portalUser.avatarUrl ? <AvatarImage src={portalUser.avatarUrl} alt="" /> : null}
-      <AvatarFallback className="bg-[#2853aa] text-white">
+      <AvatarFallback className="bg-[#0a0b0d] text-white">
         {portalUser.initials}
       </AvatarFallback>
     </Avatar>
@@ -66,11 +66,11 @@ function Sidebar({
     <div className={cn("flex h-full flex-col", className)}>
       <div className="border-b p-6">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#2853aa]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-3xl bg-[#0a0b0d]">
             <span className="text-xl font-bold text-white">M</span>
           </div>
           <div>
-            <h1 className="font-display text-lg font-bold text-[#2853aa]">
+            <h1 className="font-display text-lg font-semibold text-[#0a0b0d]">
               MINA Hospitals
             </h1>
             <p className="text-xs text-muted-foreground">Patient Portal</p>
@@ -87,9 +87,9 @@ function Sidebar({
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors",
+                "flex items-center gap-3 rounded-3xl px-4 py-3 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-[#2853aa] text-white"
+                  ? "bg-[#0a0b0d] text-white"
                   : "text-gray-600 hover:bg-gray-100"
               )}
             >
@@ -116,7 +116,7 @@ function Sidebar({
           <Button
             type="submit"
             variant="ghost"
-            className="w-full justify-start text-red-600 hover:bg-red-50 hover:text-red-700"
+            className="w-full justify-start text-primary hover:bg-secondary hover:text-primary"
           >
             <LogOut className="mr-3 h-5 w-5" aria-hidden="true" />
             Logout
@@ -165,7 +165,7 @@ export function PortalShell({ children, portalUser, logoutAction }: PortalShellP
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
                 <Bell className="h-5 w-5" aria-hidden="true" />
-                <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-500" />
+                <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-secondary0" />
               </Button>
               <UserAvatar portalUser={portalUser} className="h-8 w-8 lg:hidden" />
             </div>

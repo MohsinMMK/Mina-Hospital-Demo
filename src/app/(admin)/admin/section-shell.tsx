@@ -18,14 +18,14 @@ export function AdminSectionShell({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#2853aa]">{title}</h1>
+        <h1 className="text-2xl font-bold text-[#0a0b0d]">{title}</h1>
         <p className="text-muted-foreground">{description}</p>
       </div>
 
       <Card>
         <CardHeader>
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#2853aa]/10">
-            <Construction className="h-6 w-6 text-[#2853aa]" aria-hidden="true" />
+          <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#0a0b0d]/10">
+            <Construction className="h-6 w-6 text-[#0a0b0d]" aria-hidden="true" />
           </div>
           <CardTitle>{title} workspace coming next</CardTitle>
           <CardDescription>

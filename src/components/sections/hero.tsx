@@ -1,162 +1,102 @@
-"use client"
-
 import Link from "next/link"
-import { Phone, Calendar, Clock, Shield, Award, Users } from "lucide-react"
-import { motion } from "framer-motion"
+import { Phone, Calendar, Clock, Shield, Activity, Users, HeartPulse } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { AnimatedBackground } from "@/components/ui/animated-blur-blob-background"
-
 import { siteConfig } from "@/config/site"
 
 const trustIndicators = [
-  { icon: Shield, label: "NABH Accredited", value: "Quality Care" },
-  { icon: Award, label: "15+ Years", value: "Experience" },
-  { icon: Users, label: "100,000+", value: "Patients Served" },
+  { icon: Shield, label: "Accredited care", value: "NABH" },
+  { icon: Clock, label: "Emergency support", value: "24/7" },
+  { icon: Users, label: "Patients served", value: "100,000+" },
+]
+
+const dashboardRows = [
+  { label: "Emergency", value: "Immediate", tone: "text-primary" },
+  { label: "OPD", value: "8 AM – 9 PM", tone: "text-white" },
+  { label: "Doctors", value: "50+", tone: "text-white" },
 ]
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden pt-20 lg:pt-0">
-      
-      {/* Animated Blur Blobs - Subtle background decoration */}
-      <AnimatedBackground className="z-[0] opacity-60" />
+    <section className="relative overflow-hidden bg-[#0a0b0d] text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(0,82,255,0.22),transparent_30%),radial-gradient(circle_at_20%_80%,rgba(255,255,255,0.08),transparent_28%)]" />
+      <div className="container-page relative grid min-h-[calc(100vh-104px)] items-center gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="animate-fade-in-up">
+          <span className="eyebrow bg-[#16181c] text-white">
+            <span className="h-2 w-2 rounded-full bg-primary" /> 24/7 hospital care
+          </span>
+          <h1 className="font-display display-mega mt-8 max-w-4xl text-white">
+            MINA specialist healthcare for Hyderabad families.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#a8acb3]">
+            MINA Super & Multi Speciality Hospitals combines senior doctors, modern diagnostics, and compassionate care across Mehdipatnam and Attapur.
+          </p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Button size="xl" asChild>
+              <Link href="/book-appointment">
+                <Calendar className="h-5 w-5" />
+                Book Appointment
+              </Link>
+            </Button>
+            <Button size="xl" variant="claySecondaryOnBlue" asChild>
+              <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
+                <Phone className="h-5 w-5" />
+                Call Emergency
+              </a>
+            </Button>
+          </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+            {trustIndicators.map((item, index) => (
+              <div key={item.label} className="animate-fade-in-up rounded-3xl border border-white/10 bg-white/[0.03] p-4" style={{ animationDelay: `${250 + index * 80}ms` }}>
+                <item.icon className="mb-4 h-5 w-5 text-primary" />
+                <p className="font-number text-xl font-medium text-white">{item.value}</p>
+                <p className="mt-1 text-sm text-[#a8acb3]">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
 
-      {/* Content */}
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-[#3b82f6]"
-          >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 bg-white border border-[#3b82f6]/20 rounded-full px-4 py-2 mb-6 shadow-sm"
-            >
-              <span className="w-2 h-2 bg-[#3b82f6] rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-gray-600">24/7 Emergency Services Available</span>
-            </motion.div>
-
-            {/* Headline */}
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-[#3b82f6]">
-              Your Health,{" "}
-              <span className="text-[#3b82f6]">Our Priority</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl">
-              Leading multi & super speciality hospital in Hyderabad providing affordable,
-              compassionate healthcare with 50+ specialist doctors and state-of-the-art facilities.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 mb-10">
-              <Button size="xl" className="clay-button hover:text-white" asChild>
-                <Link href="/book-appointment">
-                  <Calendar className="h-5 w-5 mr-2" />
-                  Book Appointment
-                </Link>
-              </Button>
-              <Button
-                size="xl"
-                className="clay-button-secondary"
-                asChild
-              >
-                <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
-                  <Phone className="h-5 w-5 mr-2" />
-                  Call Now
-                </a>
-              </Button>
+        <div className="relative hidden min-h-[560px] animate-fade-in-up lg:block" style={{ animationDelay: "200ms" }}>
+          <div className="dark-card absolute right-8 top-8 w-[430px] p-8 shadow-2xl">
+            <div className="mb-8 flex items-center justify-between">
+              <div>
+                <p className="text-sm text-[#a8acb3]">MINA care dashboard</p>
+                <h2 className="mt-2 text-3xl font-normal tracking-tight">Today&apos;s capacity</h2>
+              </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
+                <HeartPulse className="h-6 w-6" />
+              </div>
             </div>
-
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap gap-6">
-              {trustIndicators.map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                  className="flex items-center gap-3 bg-white/50 backdrop-blur-sm p-3 rounded-2xl border border-white/40"
-                >
-                  <div className="w-12 h-12 clay-card flex items-center justify-center text-[#3b82f6] rounded-2xl shadow-none">
-                    <item.icon className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-lg text-[#3b82f6]">{item.value}</p>
-                    <p className="text-sm text-gray-500">{item.label}</p>
-                  </div>
-                </motion.div>
+            <div className="space-y-3">
+              {dashboardRows.map((row) => (
+                <div key={row.label} className="flex items-center justify-between rounded-2xl bg-[#0a0b0d] p-4">
+                  <span className="text-sm text-[#a8acb3]">{row.label}</span>
+                  <span className={`font-number text-base font-medium ${row.tone}`}>{row.value}</span>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Content - Quick Booking Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="hidden lg:block relative"
-          >
-             {/* Decorative blob behind card */}
-             <div className="absolute -inset-4 bg-gradient-to-tr from-[#3b82f6]/20 to-[#3b82f6]/20 rounded-[40px] blur-2xl -z-10" />
-             
-            <div className="clay-card max-w-md ml-auto p-8 border border-white/80">
-              <div className="mb-6">
-                <h3 className="font-display text-2xl font-bold text-[#3b82f6]">
-                  Quick Appointment
-                </h3>
-                <p className="text-gray-500 mt-2">
-                  Book your appointment in just a few clicks
-                </p>
+          <div className="dark-card absolute bottom-14 left-0 w-[330px] -rotate-3 p-6 shadow-2xl">
+            <p className="text-sm text-[#a8acb3]">Next appointment</p>
+            <div className="mt-5 flex items-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
+                <Activity className="h-7 w-7" />
               </div>
-
-              <div className="space-y-4 mb-6">
-                <div className="flex items-center gap-3 p-4 bg-blue-50/50 rounded-2xl border border-blue-100">
-                  <Clock className="h-5 w-5 text-[#3b82f6]" />
-                  <div>
-                    <p className="font-medium text-[#3b82f6]">OPD Timings</p>
-                    <p className="text-sm text-gray-600">{siteConfig.workingHours.opd}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-4 bg-blue-50/50 rounded-2xl border border-blue-100">
-                  <Phone className="h-5 w-5 text-[#3b82f6]" />
-                  <div>
-                    <p className="font-medium text-[#3b82f6]">Emergency</p>
-                    <p className="text-sm text-gray-600">{siteConfig.workingHours.emergency}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                <Button className="w-full clay-button hover:text-white h-12 text-lg" asChild>
-                  <Link href="/book-appointment">
-                    Book Appointment Now
-                  </Link>
-                </Button>
-
-                <p className="text-center text-sm text-gray-500 mt-2">
-                  Or call us at{" "}
-                  <a
-                    href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                    className="text-[#3b82f6] font-bold hover:underline"
-                  >
-                    {siteConfig.contact.phone}
-                  </a>
-                </p>
+              <div>
+                <p className="font-semibold">Cardiology consult</p>
+                <p className="text-sm text-[#a8acb3]">10:30 AM · Mehdipatnam</p>
               </div>
             </div>
-          </motion.div>
+          </div>
+
+          <div className="dark-card absolute bottom-0 right-0 w-[280px] rotate-2 p-6 shadow-2xl">
+            <p className="text-sm text-[#a8acb3]">Patient satisfaction</p>
+            <p className="font-number mt-4 text-5xl font-medium text-white">4.9</p>
+            <p className="mt-2 text-sm text-[#a8acb3]">Across specialist visits</p>
+          </div>
         </div>
       </div>
-      {/* Decorative Elements */}
-      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent z-10" />
     </section>
   )
 }

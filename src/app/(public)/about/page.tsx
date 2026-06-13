@@ -48,13 +48,13 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#3b82f6]">
+      <section className="relative py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               About MINA Hospitals
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Your Trusted Healthcare Partner Since 2009
             </h1>
             <p className="text-gray-300 text-lg">
@@ -70,10 +70,10 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+              <span className="eyebrow">
                 Our Story
               </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#3b82f6] mt-3 mb-6">
+              <h2 className="font-display text-3xl md:text-4xl font-normal text-primary mt-3 mb-6">
                 A Legacy of Healing
               </h2>
               <div className="space-y-4 text-gray-600">
@@ -105,6 +105,7 @@ export default function AboutPage() {
                 src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80"
                 alt="MINA Hospital Building"
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -118,10 +119,10 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="border-0 shadow-lg">
               <CardContent className="p-8">
-                <div className="w-14 h-14 bg-[#3b82f6]/10 rounded-xl flex items-center justify-center mb-6">
-                  <Target className="h-7 w-7 text-[#3b82f6]" />
+                <div className="w-14 h-14 bg-secondary rounded-3xl flex items-center justify-center mb-6">
+                  <Target className="h-7 w-7 text-primary" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-[#3b82f6] mb-4">
+                <h3 className="font-display text-2xl font-normal text-primary mb-4">
                   Our Mission
                 </h3>
                 <p className="text-gray-600">
@@ -134,10 +135,10 @@ export default function AboutPage() {
             </Card>
             <Card className="border-0 shadow-lg">
               <CardContent className="p-8">
-                <div className="w-14 h-14 bg-[#3b82f6]/10 rounded-xl flex items-center justify-center mb-6">
-                  <Eye className="h-7 w-7 text-[#3b82f6]" />
+                <div className="w-14 h-14 bg-secondary rounded-3xl flex items-center justify-center mb-6">
+                  <Eye className="h-7 w-7 text-primary" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-[#3b82f6] mb-4">
+                <h3 className="font-display text-2xl font-normal text-primary mb-4">
                   Our Vision
                 </h3>
                 <p className="text-gray-600">
@@ -156,10 +157,10 @@ export default function AboutPage() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="eyebrow">
               What We Stand For
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#3b82f6] mt-3 mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-normal text-primary mt-3 mb-4">
               Our Core Values
             </h2>
             <p className="text-gray-600 text-lg">
@@ -171,10 +172,10 @@ export default function AboutPage() {
             {values.map((value) => (
               <Card key={value.title} className="text-center border-0 shadow-md hover:shadow-lg transition-shadow">
                 <CardContent className="p-6">
-                  <div className="w-16 h-16 bg-[#3b82f6]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <value.icon className="h-8 w-8 text-[#3b82f6]" />
+                  <div className="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <value.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-lg text-[#3b82f6] mb-2">{value.title}</h3>
+                  <h3 className="font-semibold text-lg text-primary mb-2">{value.title}</h3>
                   <p className="text-gray-600 text-sm">{value.description}</p>
                 </CardContent>
               </Card>
@@ -184,13 +185,13 @@ export default function AboutPage() {
       </section>
 
       {/* Achievements */}
-      <section className="py-20 bg-[#3b82f6]">
+      <section className="py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Achievements
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mt-3 mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-normal text-white mt-3 mb-4">
               Our Achievements
             </h2>
           </div>
@@ -198,9 +199,9 @@ export default function AboutPage() {
             {achievements.map((achievement) => (
               <div
                 key={achievement}
-                className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3"
+                className="flex items-center gap-3 bg-white/10 rounded-3xl px-4 py-3"
               >
-                <CheckCircle className="h-5 w-5 text-[#3b82f6] shrink-0" />
+                <CheckCircle className="h-5 w-5 text-primary shrink-0" />
                 <span className="text-white">{achievement}</span>
               </div>
             ))}
@@ -211,7 +212,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="py-20">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mb-6">
+          <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mb-6">
             Ready to Experience Quality Healthcare?
           </h2>
           <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">

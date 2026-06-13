@@ -16,13 +16,13 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#3b82f6]">
+      <section className="relative py-20 bg-[#0a0b0d]">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Contact Us
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-white mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               We&apos;re Here to Help
             </h1>
             <p className="text-gray-300 text-lg">
@@ -42,14 +42,14 @@ export default function ContactPage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-[#2853aa]/10 rounded-xl flex items-center justify-center shrink-0">
-                      <Phone className="h-6 w-6 text-[#2853aa]" />
+                    <div className="w-12 h-12 bg-secondary rounded-3xl flex items-center justify-center shrink-0">
+                      <Phone className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#2853aa] mb-1">Phone</h3>
+                      <h3 className="font-semibold text-foreground mb-1">Phone</h3>
                       <a
                         href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                        className="text-gray-600 hover:text-[#3b82f6] transition-colors"
+                        className="text-gray-600 hover:text-primary transition-colors"
                       >
                         {siteConfig.contact.phone}
                       </a>
@@ -64,14 +64,14 @@ export default function ContactPage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center shrink-0">
-                      <Phone className="h-6 w-6 text-red-600" />
+                    <div className="w-12 h-12 bg-secondary rounded-3xl flex items-center justify-center shrink-0">
+                      <Phone className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-red-600 mb-1">Emergency</h3>
+                      <h3 className="font-semibold text-primary mb-1">Emergency</h3>
                       <a
                         href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}
-                        className="text-gray-600 hover:text-red-600 transition-colors font-medium"
+                        className="text-gray-600 hover:text-primary transition-colors font-medium"
                       >
                         {siteConfig.contact.emergencyPhone}
                       </a>
@@ -86,14 +86,14 @@ export default function ContactPage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-[#2853aa]/10 rounded-xl flex items-center justify-center shrink-0">
-                      <Mail className="h-6 w-6 text-[#2853aa]" />
+                    <div className="w-12 h-12 bg-secondary rounded-3xl flex items-center justify-center shrink-0">
+                      <Mail className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#2853aa] mb-1">Email</h3>
+                      <h3 className="font-semibold text-foreground mb-1">Email</h3>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-gray-600 hover:text-[#3b82f6] transition-colors"
+                        className="text-gray-600 hover:text-primary transition-colors"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -108,16 +108,16 @@ export default function ContactPage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
-                      <MessageCircle className="h-6 w-6 text-green-600" />
+                    <div className="w-12 h-12 bg-green-50 rounded-3xl flex items-center justify-center shrink-0">
+                      <MessageCircle className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-green-600 mb-1">WhatsApp</h3>
+                      <h3 className="font-semibold text-primary mb-1">WhatsApp</h3>
                       <a
                         href={`https://wa.me/${siteConfig.contact.whatsapp?.replace(/\D/g, "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-600 hover:text-green-600 transition-colors"
+                        className="text-gray-600 hover:text-primary transition-colors"
                       >
                         Chat with us
                       </a>
@@ -132,11 +132,11 @@ export default function ContactPage() {
               <Card>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-[#2853aa]/10 rounded-xl flex items-center justify-center shrink-0">
-                      <Clock className="h-6 w-6 text-[#2853aa]" />
+                    <div className="w-12 h-12 bg-secondary rounded-3xl flex items-center justify-center shrink-0">
+                      <Clock className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#2853aa] mb-1">Working Hours</h3>
+                      <h3 className="font-semibold text-foreground mb-1">Working Hours</h3>
                       <p className="text-gray-600">OPD: {siteConfig.workingHours.opd}</p>
                       <p className="text-gray-600">Emergency: {siteConfig.workingHours.emergency}</p>
                       <p className="text-gray-600">Pharmacy: {siteConfig.workingHours.pharmacy}</p>
@@ -150,7 +150,7 @@ export default function ContactPage() {
             <div className="lg:col-span-2">
               <Card>
                 <CardContent className="p-8">
-                  <h2 className="font-display text-2xl font-bold text-[#2853aa] mb-2">
+                  <h2 className="font-display text-2xl font-normal text-foreground mb-2">
                     Send Us a Message
                   </h2>
                   <p className="text-gray-600 mb-6">
@@ -169,10 +169,10 @@ export default function ContactPage() {
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+            <span className="eyebrow">
               Our Locations
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mt-3 mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mt-3 mb-4">
               Visit Us
             </h2>
             <p className="text-gray-600 text-lg">
@@ -194,21 +194,21 @@ export default function ContactPage() {
                   />
                 </div>
                 <CardContent className="p-6">
-                  <h3 className="font-semibold text-xl text-[#2853aa] mb-3">
+                  <h3 className="font-semibold text-xl text-foreground mb-3">
                     {location.name}
                   </h3>
                   <div className="space-y-2 text-gray-600">
                     <div className="flex items-start gap-2">
-                      <MapPin className="h-5 w-5 text-[#3b82f6] shrink-0 mt-0.5" />
+                      <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <span>
                         {location.address}, {location.city}, {location.state} - {location.pincode}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Phone className="h-5 w-5 text-[#3b82f6] shrink-0" />
+                      <Phone className="h-5 w-5 text-primary shrink-0" />
                       <a
                         href={`tel:${location.phone.replace(/\s/g, "")}`}
-                        className="hover:text-[#2853aa]"
+                        className="hover:text-foreground"
                       >
                         {location.phone}
                       </a>

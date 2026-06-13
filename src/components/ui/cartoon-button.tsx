@@ -41,7 +41,7 @@ interface CartoonButtonProps {
  */
 export function CartoonButton({
   label,
-  color = 'bg-[#3b82f6]',
+  color = 'bg-[#0052ff]',
   hasHighlight = true,
   disabled = false,
   onClick,
@@ -57,13 +57,13 @@ export function CartoonButton({
 
   const buttonClasses = `
     relative h-10 sm:h-12 px-4 sm:px-6 text-sm sm:text-base rounded-full font-semibold text-white 
-    border-2 border-[#2563eb] transition-all duration-150 overflow-hidden group
+    border-2 border-[#003ecc] transition-all duration-150 overflow-hidden group
     flex items-center justify-center w-full
     ${color} 
-    shadow-[0_4px_0_0_#2563eb]
+    shadow-[0_4px_0_0_#003ecc]
     ${disabled 
       ? 'opacity-50 pointer-events-none' 
-      : 'hover:-translate-y-1 active:translate-y-1 active:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3b82f6]'
+      : 'hover:-translate-y-1 active:translate-y-1 active:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0052ff]'
     }
   `.trim();
 

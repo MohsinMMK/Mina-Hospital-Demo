@@ -65,7 +65,7 @@ export function FilterBar({
   return (
     <div className={cn("space-y-4", className)}>
       {/* Main Filter Row */}
-      <div className="bg-white border rounded-xl p-4 shadow-sm">
+      <div className="bg-white border rounded-3xl p-4 shadow-sm">
         <div className="flex flex-col gap-4">
           {/* Search + Filters Row */}
           <div className="flex flex-col lg:flex-row gap-4">
@@ -156,7 +156,7 @@ export function FilterBar({
                   <Badge
                     key={filterId}
                     variant="secondary"
-                    className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                    className="bg-[#0a0b0d]/10 text-[#0a0b0d] hover:bg-[#0a0b0d]/20 cursor-pointer px-3 py-1.5"
                     onClick={() => onFilterChange(filterId, "all")}
                   >
                     <span className="font-medium">{filter.label}:</span>
@@ -170,7 +170,7 @@ export function FilterBar({
               {searchValue && (
                 <Badge
                   variant="secondary"
-                  className="bg-[#2853aa]/10 text-[#2853aa] hover:bg-[#2853aa]/20 cursor-pointer px-3 py-1.5"
+                  className="bg-[#0a0b0d]/10 text-[#0a0b0d] hover:bg-[#0a0b0d]/20 cursor-pointer px-3 py-1.5"
                   onClick={() => onSearchChange?.("")}
                 >
                   <span className="font-medium">Search:</span>

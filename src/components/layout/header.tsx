@@ -37,93 +37,67 @@ export function Header() {
   const [isScrolled, setIsScrolled] = React.useState(false)
 
   React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 10)
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 w-full">
-      {/* Top Bar */}
-      <div className="bg-[#3b82f6] text-white py-2 text-sm hidden md:block">
-        <div className="container mx-auto px-4 flex justify-between items-center">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xl">
+      <div className="hidden border-b border-border bg-white md:block">
+        <div className="container-page flex h-10 items-center justify-between text-sm text-muted-foreground">
           <div className="flex items-center gap-6">
-            <a
-              href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-2 hover:text-white/80 transition-colors"
-            >
+            <a href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary">
               <Phone className="h-4 w-4" />
-              <span>{siteConfig.contact.phone}</span>
+              {siteConfig.contact.phone}
             </a>
-            <span className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2">
               <Clock className="h-4 w-4" />
-              <span>Emergency: 24/7</span>
+              Emergency 24/7
             </span>
-            <span className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4" />
-              <span>Mehdipatnam & Attapur</span>
+              Mehdipatnam & Attapur
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/emergency" className="font-semibold bg-white text-red-600 hover:bg-red-50 px-3 py-1 rounded-full text-xs uppercase tracking-wider transition-colors shadow-sm animate-pulse">
-              Emergency Services
-            </Link>
-            <Link href="/login" className="hover:text-white/80 transition-colors">
-              Patient Portal
-            </Link>
+            <Link href="/emergency" className="blue-link">Emergency Services</Link>
+            <Link href="/login" className="hover:text-primary">Patient Portal</Link>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation */}
-      <nav
-        className={cn(
-          "bg-white/95 backdrop-blur-md border-b transition-shadow duration-300",
-          isScrolled && "shadow-md"
-        )}
-      >
-        <div className="container mx-auto px-4">
+      <nav className={cn("border-b border-border transition-shadow duration-300", isScrolled && "shadow-[0_4px_12px_rgba(0,0,0,0.04)]")}>
+        <div className="container-page">
           <div className="flex h-16 items-center justify-between">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#3b82f6] rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">M</span>
-              </div>
-              <div>
-                <h1 className="font-display text-base sm:text-lg font-bold text-[#3b82f6] leading-tight">
-                  MINA Hospitals
-                </h1>
-                <p className="text-xs text-muted-foreground hidden sm:block">
-                  Super & Multi Speciality
-                </p>
+            <Link href="/" className="flex items-center gap-3" aria-label="MINA Hospitals home">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-semibold text-white">M</div>
+              <div className="leading-tight">
+                <p className="text-base font-semibold tracking-tight text-primary sm:text-lg">MINA Hospitals</p>
+                <p className="hidden text-xs text-muted-foreground sm:block">Super & Multi Speciality</p>
               </div>
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden items-center gap-1 lg:flex">
               {navigation.map((item) => (
-                <div key={item.name} className="relative group">
+                <div key={item.name} className="group relative">
                   <Link
                     href={item.href}
                     className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-md transition-colors",
-                      pathname === item.href
-                        ? "text-[#3b82f6] bg-[#3b82f6]/5"
-                        : "text-gray-700 hover:text-[#3b82f6] hover:bg-[#3b82f6]/5"
+                      "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary",
+                      pathname === item.href && "bg-secondary text-primary"
                     )}
                   >
                     {item.name}
                   </Link>
                   {item.children && (
-                    <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                      <div className="bg-white rounded-lg shadow-lg border py-2 min-w-[220px]">
+                    <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                      <div className="min-w-[240px] rounded-3xl border border-border bg-white p-2 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
                         {item.children.map((child) => (
                           <Link
                             key={child.name}
                             href={child.href}
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-[#3b82f6]/5 hover:text-[#3b82f6]"
+                            className="block rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
                           >
                             {child.name}
                           </Link>
@@ -135,75 +109,51 @@ export function Header() {
               ))}
             </div>
 
-            {/* CTA Buttons */}
             <div className="flex items-center gap-3">
-              <Button
-                variant="emergency"
-                size="icon"
-                className="flex sm:hidden"
-                asChild
-              >
-                <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`} aria-label="Emergency Call">
-                  <Phone className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button
-                variant="emergency"
-                size="sm"
-                className="hidden sm:flex"
-                asChild
-              >
+              <Button variant="secondary" size="sm" className="hidden sm:flex" asChild>
                 <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
-                  <Phone className="h-4 w-4 mr-1" />
+                  <Phone className="h-4 w-4" />
                   Emergency
                 </a>
               </Button>
-              <Button asChild className="hidden md:flex clay-button hover:text-white border-none">
+              <Button size="sm" className="hidden md:flex" asChild>
                 <Link href="/book-appointment">Book Appointment</Link>
               </Button>
 
-              {/* Mobile Menu */}
               <Sheet open={isOpen} onOpenChange={setIsOpen}>
                 <SheetTrigger asChild className="lg:hidden">
-                  <Button variant="ghost" size="icon">
+                  <Button variant="ghost" size="icon" aria-label="Toggle menu">
                     <Menu className="h-6 w-6" />
-                    <span className="sr-only">Toggle menu</span>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                  <SheetTitle className="text-left">Menu</SheetTitle>
-                  <div className="flex flex-col gap-4 mt-8">
+                <SheetContent side="right" className="w-[320px] bg-white sm:w-[400px]">
+                  <SheetTitle className="text-left text-2xl font-normal tracking-tight">Menu</SheetTitle>
+                  <div className="mt-8 flex flex-col gap-2">
                     {navigation.map((item) => (
                       <Link
                         key={item.name}
                         href={item.href}
                         onClick={() => setIsOpen(false)}
                         className={cn(
-                          "block py-2 text-lg font-medium transition-colors",
-                          pathname === item.href
-                            ? "text-[#3b82f6]"
-                            : "text-gray-700 hover:text-[#3b82f6]"
+                          "rounded-full px-4 py-3 text-base font-medium transition-colors",
+                          pathname === item.href ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary hover:text-primary"
                         )}
                       >
                         {item.name}
                       </Link>
                     ))}
-                    <div className="pt-4 border-t space-y-3">
+                    <div className="mt-4 space-y-3 border-t border-border pt-4">
                       <Button className="w-full" asChild>
-                        <Link href="/book-appointment" onClick={() => setIsOpen(false)}>
-                          Book Appointment
-                        </Link>
+                        <Link href="/book-appointment" onClick={() => setIsOpen(false)}>Book Appointment</Link>
                       </Button>
-                      <Button variant="emergency" className="w-full" asChild>
+                      <Button variant="secondary" className="w-full" asChild>
                         <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
-                          <Phone className="h-4 w-4 mr-2" />
-                          Emergency: {siteConfig.contact.emergencyPhone}
+                          <Phone className="h-4 w-4" />
+                          {siteConfig.contact.emergencyPhone}
                         </a>
                       </Button>
                       <Button variant="outline" className="w-full" asChild>
-                        <Link href="/login" onClick={() => setIsOpen(false)}>
-                          Patient Portal Login
-                        </Link>
+                        <Link href="/login" onClick={() => setIsOpen(false)}>Patient Portal</Link>
                       </Button>
                     </div>
                   </div>

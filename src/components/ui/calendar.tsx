@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { DayPicker } from "react-day-picker"
+import { DayPicker } from "@daypicker/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -52,8 +52,8 @@ function Calendar({
         range_start: "day-range-start rounded-l-md",
         range_end: "day-range-end rounded-r-md",
         selected: cn(
-          "bg-[#2853aa] text-white hover:bg-[#2853aa] hover:text-white",
-          "focus:bg-[#2853aa] focus:text-white"
+          "bg-[#0a0b0d] text-white hover:bg-[#0a0b0d] hover:text-white",
+          "focus:bg-[#0a0b0d] focus:text-white"
         ),
         today: "bg-gray-100 text-gray-900 font-semibold",
         outside: "text-gray-400 opacity-50",

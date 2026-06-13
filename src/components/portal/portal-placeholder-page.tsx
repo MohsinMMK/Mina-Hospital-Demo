@@ -21,8 +21,8 @@ export function PortalPlaceholderPage({
     <div className="mx-auto max-w-3xl">
       <Card>
         <CardHeader>
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#2853aa]/10">
-            <Icon className="h-6 w-6 text-[#2853aa]" aria-hidden="true" />
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-3xl bg-[#0a0b0d]/10">
+            <Icon className="h-6 w-6 text-[#0a0b0d]" aria-hidden="true" />
           </div>
           <CardTitle>{title}</CardTitle>
           <CardDescription>{description}</CardDescription>

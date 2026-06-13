@@ -52,7 +52,7 @@ export function LoginForm({
   return (
     <Card className="border-0 shadow-lg">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-display text-[#2853aa]">
+        <CardTitle className="text-2xl font-display text-[#0a0b0d]">
           Welcome Back
         </CardTitle>
         <CardDescription>Login to access your patient portal</CardDescription>
@@ -61,7 +61,7 @@ export function LoginForm({
         {registeredMessage && state.status === "idle" && (
           <div
             role="status"
-            className="mb-4 rounded-md border border-[#3b82f6]/30 bg-[#3b82f6]/10 p-3 text-sm text-[#2853aa]"
+            className="mb-4 rounded-xl border border-[#0052ff]/30 bg-[#0052ff]/10 p-3 text-sm text-[#0a0b0d]"
           >
             {registeredMessage}
           </div>
@@ -71,7 +71,7 @@ export function LoginForm({
           <div
             id="login-error-summary"
             role="alert"
-            className="mb-4 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
+            className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
           >
             {state.message}
           </div>
@@ -140,7 +140,7 @@ export function LoginForm({
           Don&apos;t have an account?{" "}
           <Link
             href={registerHref}
-            className="text-[#3b82f6] font-medium hover:text-[#3b82f6]/80 transition-colors"
+            className="text-[#0052ff] font-medium hover:text-[#0052ff]/80 transition-colors"
           >
             Register now
           </Link>

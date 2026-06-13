@@ -30,7 +30,7 @@ function FieldError({ id, errors }: { id: string; errors?: string[] }) {
   }
 
   return (
-    <p id={id} className="text-sm text-red-600">
+    <p id={id} className="text-sm text-primary">
       {errors[0]}
     </p>
   )
@@ -47,7 +47,7 @@ function ErrorSummary({ state }: { state: ContactFormState }) {
 
   return (
     <div
-      className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+      className="rounded-3xl border border-border bg-secondary p-4 text-sm text-foreground"
       role="alert"
     >
       <p className="font-medium">{state.message}</p>
@@ -105,7 +105,7 @@ export function ContactForm() {
 
       {state.status === "success" && state.message ? (
         <div
-          className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700"
+          className="rounded-3xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700"
           role="status"
           aria-live="polite"
         >

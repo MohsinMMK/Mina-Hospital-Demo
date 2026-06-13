@@ -73,20 +73,20 @@ export default function EmergencyPage() {
   return (
     <div className="min-h-screen">
       {/* Emergency Banner */}
-      <section className="bg-red-600 text-white py-6">
+      <section className="bg-[#0a0b0d] text-white py-6">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <AlertTriangle className="h-8 w-8 animate-pulse" />
               <div>
                 <h1 className="text-2xl font-bold">Emergency? Call Now!</h1>
-                <p className="text-red-100">Available 24/7 - Every second counts</p>
+                <p className="text-[#a8acb3]">Available 24/7 - Every second counts</p>
               </div>
             </div>
             <Button
               size="xl"
               variant="outline"
-              className="bg-white text-red-600 hover:bg-red-50 border-white"
+              className="bg-white text-primary hover:bg-secondary border-white"
               asChild
             >
               <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
@@ -106,10 +106,10 @@ export default function EmergencyPage() {
             <div className="lg:col-span-2 space-y-12">
               {/* About Emergency Services */}
               <div>
-                <span className="text-[#3b82f6] font-semibold text-sm uppercase tracking-wider">
+                <span className="eyebrow">
                   24/7 Emergency Care
                 </span>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-[#2853aa] mt-3 mb-6">
+                <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mt-3 mb-6">
                   Round-the-Clock Emergency Services
                 </h2>
                 <p className="text-gray-600 text-lg mb-6">
@@ -118,16 +118,16 @@ export default function EmergencyPage() {
                   staff who are trained to handle all types of medical emergencies.
                 </p>
                 <div className="flex flex-wrap gap-4">
-                  <div className="flex items-center gap-2 text-[#2853aa]">
-                    <Clock className="h-5 w-5 text-[#3b82f6]" />
+                  <div className="flex items-center gap-2 text-foreground">
+                    <Clock className="h-5 w-5 text-primary" />
                     <span className="font-medium">24/7 Availability</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[#2853aa]">
-                    <Ambulance className="h-5 w-5 text-[#3b82f6]" />
+                  <div className="flex items-center gap-2 text-foreground">
+                    <Ambulance className="h-5 w-5 text-primary" />
                     <span className="font-medium">Ambulance Service</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[#2853aa]">
-                    <Heart className="h-5 w-5 text-[#3b82f6]" />
+                  <div className="flex items-center gap-2 text-foreground">
+                    <Heart className="h-5 w-5 text-primary" />
                     <span className="font-medium">ICU Backup</span>
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export default function EmergencyPage() {
 
               {/* Emergency Services */}
               <div>
-                <h3 className="font-display text-2xl font-bold text-[#2853aa] mb-6">
+                <h3 className="font-display text-2xl font-normal text-foreground mb-6">
                   Emergency Services We Offer
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -143,11 +143,11 @@ export default function EmergencyPage() {
                     <Card key={service.title}>
                       <CardContent className="p-5">
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center shrink-0">
-                            <service.icon className="h-6 w-6 text-red-600" />
+                          <div className="w-12 h-12 bg-secondary rounded-3xl flex items-center justify-center shrink-0">
+                            <service.icon className="h-6 w-6 text-primary" />
                           </div>
                           <div>
-                            <h4 className="font-semibold text-[#2853aa] mb-1">
+                            <h4 className="font-semibold text-foreground mb-1">
                               {service.title}
                             </h4>
                             <p className="text-sm text-gray-600">{service.description}</p>
@@ -161,10 +161,10 @@ export default function EmergencyPage() {
 
               {/* When to Visit */}
               <div>
-                <h3 className="font-display text-2xl font-bold text-[#2853aa] mb-6">
+                <h3 className="font-display text-2xl font-normal text-foreground mb-6">
                   When to Visit Emergency?
                 </h3>
-                <Card className="border-red-200 bg-red-50/50">
+                <Card className="border-border bg-secondary/50">
                   <CardContent className="p-6">
                     <p className="text-gray-700 mb-4">
                       Seek emergency care immediately if you or someone experiences:
@@ -172,7 +172,7 @@ export default function EmergencyPage() {
                     <ul className="space-y-2">
                       {whenToVisit.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+                          <ChevronRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                           <span className="text-gray-700">{item}</span>
                         </li>
                       ))}
@@ -185,9 +185,9 @@ export default function EmergencyPage() {
             {/* Right Sidebar */}
             <div className="space-y-6">
               {/* Emergency Contact Card */}
-              <Card className="bg-red-600 text-white border-0">
+              <Card className="bg-[#0a0b0d] text-white border-0">
                 <CardContent className="p-6">
-                  <h3 className="font-display text-xl font-bold mb-4">
+                  <h3 className="font-display text-xl font-normal mb-4">
                     Emergency Hotline
                   </h3>
                   <a
@@ -197,7 +197,7 @@ export default function EmergencyPage() {
                     <Phone className="h-8 w-8" />
                     {siteConfig.contact.emergencyPhone}
                   </a>
-                  <p className="text-red-100 text-sm">
+                  <p className="text-[#a8acb3] text-sm">
                     Call us immediately for any medical emergency. Our team is available
                     24 hours a day, 7 days a week.
                   </p>
@@ -207,22 +207,22 @@ export default function EmergencyPage() {
               {/* Locations */}
               <Card>
                 <CardContent className="p-6">
-                  <h3 className="font-semibold text-[#2853aa] mb-4">
+                  <h3 className="font-semibold text-foreground mb-4">
                     Emergency Locations
                   </h3>
                   <div className="space-y-4">
                     {siteConfig.locations.map((location) => (
                       <div key={location.name} className="border-b pb-4 last:border-0 last:pb-0">
-                        <h4 className="font-medium text-[#2853aa]">{location.name}</h4>
+                        <h4 className="font-medium text-foreground">{location.name}</h4>
                         <div className="flex items-start gap-2 text-sm text-gray-600 mt-1">
                           <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
                           <span>{location.address}, {location.city}</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm mt-1">
-                          <Phone className="h-4 w-4 text-red-600" />
+                          <Phone className="h-4 w-4 text-primary" />
                           <a
                             href={`tel:${location.phone.replace(/\s/g, "")}`}
-                            className="text-red-600 font-medium hover:underline"
+                            className="text-primary font-medium hover:underline"
                           >
                             {location.phone}
                           </a>
@@ -245,7 +245,7 @@ export default function EmergencyPage() {
               {/* Quick Links */}
               <Card>
                 <CardContent className="p-6">
-                  <h3 className="font-semibold text-[#2853aa] mb-4">Quick Links</h3>
+                  <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
                   <div className="space-y-2">
                     <Button variant="ghost" className="w-full justify-start" asChild>
                       <Link href="/doctors">Find a Doctor</Link>
