@@ -42,7 +42,7 @@ export function DoctorCard({ doctor, animated = false, animationDelay = 0 }: Doc
 
       <CardContent className="p-6">
         <h3 className="line-clamp-1 text-lg font-semibold tracking-tight text-foreground">
-          <Link href={`/doctors/${doctor.slug}`} className="transition-colors hover:text-primary">{doctor.name}</Link>
+          {doctor.name}
         </h3>
         <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-primary">{doctor.specialty}</p>
         <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{doctor.qualification}</p>

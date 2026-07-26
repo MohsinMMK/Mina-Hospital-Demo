@@ -50,10 +50,10 @@ export function LoginForm({
     : "/register"
 
   return (
-    <Card className="border-0 shadow-lg">
+    <Card className="border bg-card">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-display text-[#0a0b0d]">
-          Welcome Back
+        <CardTitle className="text-2xl font-semibold text-foreground">
+          <h1>Welcome back</h1>
         </CardTitle>
         <CardDescription>Login to access your patient portal</CardDescription>
       </CardHeader>
@@ -61,7 +61,7 @@ export function LoginForm({
         {registeredMessage && state.status === "idle" && (
           <div
             role="status"
-            className="mb-4 rounded-xl border border-[#0052ff]/30 bg-[#0052ff]/10 p-3 text-sm text-[#0a0b0d]"
+            className="mb-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground"
           >
             {registeredMessage}
           </div>
@@ -136,11 +136,11 @@ export function LoginForm({
           <SubmitButton />
         </form>
 
-        <p className="text-center text-sm text-gray-600 mt-6">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
             href={registerHref}
-            className="text-[#0052ff] font-medium hover:text-[#0052ff]/80 transition-colors"
+            className="font-medium text-primary transition-colors hover:text-primary/80"
           >
             Register now
           </Link>

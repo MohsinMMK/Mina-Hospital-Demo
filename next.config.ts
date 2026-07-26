@@ -1,5 +1,9 @@
 import type { NextConfig } from "next"
 
+// Dev-only allowance so Impeccable live mode can load.
+const impeccableLiveDev =
+  process.env.NODE_ENV === "development" ? " http://localhost:8400" : ""
+
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -11,11 +15,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      `script-src 'self' 'unsafe-inline' 'unsafe-eval'${impeccableLiveDev}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co https://minahospitals.whitecoats.com https://lh3.googleusercontent.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+      `connect-src 'self' https://*.supabase.co wss://*.supabase.co${impeccableLiveDev}`,
       "frame-src 'self' https://www.google.com https://maps.google.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -27,6 +31,9 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  experimental: {
+    useTypeScriptCli: true,
+  },
   // Disabled: Next 16 + Bun/Turbopack can fail to resolve babel-plugin-react-compiler at runtime.
   // React Compiler is opt-in, not required for production readiness.
   reactCompiler: false,

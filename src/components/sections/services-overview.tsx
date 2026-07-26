@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
+import { MotionSection } from "@/components/motion/motion-section"
 import { Button } from "@/components/ui/button"
 import { getFeaturedServices } from "@/lib/data/services"
 
@@ -8,9 +9,9 @@ const services = getFeaturedServices(6)
 
 export function ServicesOverview() {
   return (
-    <section className="section-pad bg-[#f7f7f7]">
+    <MotionSection className="section-pad bg-[#f7f7f7]">
       <div className="container-page">
-        <div className="mb-16 max-w-3xl">
+        <div data-motion-copy className="mb-16 max-w-3xl">
           <span className="eyebrow">Our specialities</span>
           <h2 className="font-display display-lg mt-5 text-foreground">
             Comprehensive care, organized around clear patient needs.
@@ -21,8 +22,8 @@ export function ServicesOverview() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Link key={service.name} href={service.href} className="card-surface group block h-full animate-fade-in-up p-8 transition-shadow" style={{ animationDelay: `${index * 50}ms` }}>
+          {services.map((service) => (
+            <Link data-motion-item key={service.name} href={service.href} className="card-surface group block h-full p-8 transition-shadow">
               <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
                 <service.icon className="h-7 w-7" />
               </div>
@@ -35,7 +36,7 @@ export function ServicesOverview() {
           ))}
         </div>
 
-        <div className="mt-12">
+        <div data-motion-copy className="mt-12">
           <Button size="lg" variant="secondary" asChild>
             <Link href="/services">
               View All Services
@@ -44,6 +45,6 @@ export function ServicesOverview() {
           </Button>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

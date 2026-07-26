@@ -229,7 +229,7 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0a0b0d]">
+          <h1 className="text-2xl font-semibold text-foreground">
             Welcome back, {getFirstName(data.portalUser.name)}!
           </h1>
           <p className="text-muted-foreground">
@@ -245,8 +245,8 @@ export default async function DashboardPage() {
       </div>
 
       {!data.hasPatientProfile ? (
-        <Card className="border-[#0a0b0d]/20 bg-[#0a0b0d]/5">
-          <CardContent className="p-4 text-sm text-[#0a0b0d]">
+        <Card className="border-primary/20 bg-primary/5">
+          <CardContent className="p-4 text-sm text-foreground">
             Patient profile details are not linked yet. Dashboard will show appointments,
             records, and messages once your portal profile is connected.
           </CardContent>
@@ -256,10 +256,10 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {quickActions.map((action) => (
           <Link key={action.name} href={action.href}>
-            <Card className="h-full cursor-pointer transition-shadow hover:shadow-md">
+            <Card className="h-full cursor-pointer transition-colors hover:border-primary/30 hover:bg-primary/5">
               <CardContent className="flex flex-col items-center p-4 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-3xl bg-[#0a0b0d]/10">
-                  <action.icon className="h-6 w-6 text-[#0a0b0d]" aria-hidden="true" />
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                  <action.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <span className="text-sm font-medium">{action.name}</span>
               </CardContent>
@@ -288,7 +288,7 @@ export default async function DashboardPage() {
                 data.upcomingAppointments.map((appointment) => (
                   <div
                     key={appointment.id}
-                    className="flex items-center gap-4 rounded-3xl border bg-gray-50/50 p-4"
+                    className="flex items-center gap-4 rounded-xl border bg-muted/50 p-4"
                   >
                     <Avatar className="h-12 w-12">
                       {appointment.imageUrl ? (

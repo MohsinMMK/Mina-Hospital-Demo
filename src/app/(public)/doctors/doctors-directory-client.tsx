@@ -129,8 +129,8 @@ export function DoctorsDirectoryClient({
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-foreground">
+        <div className="container-page">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Team
@@ -138,7 +138,7 @@ export function DoctorsDirectoryClient({
             <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Meet Our Expert Doctors
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-white/70 text-lg">
               Our team of 50+ highly qualified specialists are committed to providing
               you with the best medical care. Find the right doctor for your needs.
             </p>
@@ -146,8 +146,8 @@ export function DoctorsDirectoryClient({
         </div>
       </section>
 
-      <section className="py-6 bg-gray-50 sticky top-16 z-40 border-b">
-        <div className="container mx-auto px-4">
+      <section className="py-6 bg-muted sticky top-16 md:top-[104px] z-40 border-b">
+        <div className="container-page">
           <FilterBar
             filters={filterConfigs}
             values={filterValues}
@@ -160,7 +160,7 @@ export function DoctorsDirectoryClient({
             resultsLabel="doctors found"
           />
           {isUsingFallback && (
-            <p className="mt-3 rounded-3xl border border-border bg-white px-4 py-2 text-sm text-gray-600">
+            <p className="mt-3 rounded-3xl border border-border bg-white px-4 py-2 text-sm text-muted-foreground">
               Showing demo doctor profiles while live doctor data is unavailable.
             </p>
           )}
@@ -168,20 +168,20 @@ export function DoctorsDirectoryClient({
       </section>
 
       <section className="py-12">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           {filteredDoctors.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-6">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredDoctors.map((doctor) => (
                 <DoctorCard key={doctor.id} doctor={doctor} />
               ))}
             </div>
           ) : (
             <div className="text-center py-16">
-              <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <User className="h-10 w-10 text-gray-400" />
+              <div className="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                <User className="h-10 w-10 text-muted-foreground" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No doctors found</h3>
-              <p className="text-gray-500 mb-6">Try adjusting your filters or search query</p>
+              <h3 className="text-xl font-semibold text-foreground mb-2">No doctors found</h3>
+              <p className="text-muted-foreground mb-6">Try adjusting your filters or search query</p>
               <Button variant="outline" onClick={handleClearAll}>
                 Clear All Filters
               </Button>
@@ -190,12 +190,12 @@ export function DoctorsDirectoryClient({
         </div>
       </section>
 
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4 text-center">
+      <section className="py-20 bg-muted">
+        <div className="container-page text-center">
           <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mb-6">
             Can&apos;t Find the Right Doctor?
           </h2>
-          <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
             Contact us and our patient care team will help you find the most suitable
             specialist for your healthcare needs.
           </p>

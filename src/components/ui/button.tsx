@@ -16,10 +16,8 @@ const buttonVariants = cva(
         ghost: "text-foreground hover:bg-secondary",
         link: "h-auto rounded-none p-0 text-primary underline-offset-4 hover:underline",
         emergency: "bg-primary text-primary-foreground hover:bg-[#003ecc]",
-        clay: "bg-primary text-primary-foreground hover:bg-[#003ecc]",
-        claySecondary: "bg-secondary text-secondary-foreground hover:bg-[#e3e6eb]",
-        clayOnBlue: "bg-white text-foreground hover:bg-white/90",
-        claySecondaryOnBlue: "border border-white/30 bg-[#16181c] text-white hover:bg-white/10",
+        onDark: "bg-white text-foreground hover:bg-white/90",
+        outlineOnDark: "border border-white/30 bg-transparent text-white hover:bg-white/10",
       },
       size: {
         default: "h-11 px-5 py-3 text-base",

@@ -24,7 +24,7 @@ A modern, full-featured hospital website for MINA Super & Multi Speciality Hospi
 | Database        | Supabase (PostgreSQL)    |
 | Authentication  | Supabase Auth            |
 | File Storage    | Supabase Storage         |
-| Animations      | Framer Motion            |
+| Animations      | GSAP + ScrollTrigger     |
 | Forms           | React Hook Form + Zod    |
 | Icons           | Lucide React             |
 | Package Manager | Bun                      |
@@ -312,31 +312,4 @@ Unified doctor profile card used across home, doctors, and services pages.
 
 ```tsx
 <DoctorCard doctor={doctorData} animated animationDelay={100} />
-```
-
-### CartoonButton (`components/ui/cartoon-button.tsx`)
-
-Animated button with hover/touch effects and sweep highlight.
-
-**Features:**
-
-- Lift animation on hover (-translate-y-1)
-- Press animation on tap (active:translate-y-1)
-- Always-visible shadow for depth
-- White highlight sweep on hover/tap
-- Touch-friendly (works on mobile)
-- Supports both `onClick` and `href`
-- Responsive sizing (smaller on mobile)
-
-**Usage:**
-
-```tsx
-// As button
-<CartoonButton label="Click Me" onClick={handleClick} />
-
-// As link
-<CartoonButton label="Book Now" href="/book-appointment" />
-
-// With custom color
-<CartoonButton label="Confirm" color="bg-[#2853aa]" />
 ```

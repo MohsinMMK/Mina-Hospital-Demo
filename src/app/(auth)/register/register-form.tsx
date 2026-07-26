@@ -47,10 +47,10 @@ export function RegisterForm({ redirectTo }: { redirectTo: string }) {
     : "/login"
 
   return (
-    <Card className="border-0 shadow-lg">
+    <Card className="border bg-card">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl font-display text-[#0a0b0d]">
-          Create Account
+        <CardTitle className="text-2xl font-semibold text-foreground">
+          <h1>Create account</h1>
         </CardTitle>
         <CardDescription>Register to access the patient portal</CardDescription>
       </CardHeader>
@@ -61,7 +61,7 @@ export function RegisterForm({ redirectTo }: { redirectTo: string }) {
             role={state.status === "success" ? "status" : "alert"}
             className={
               state.status === "success"
-                ? "mb-4 rounded-xl border border-[#0052ff]/30 bg-[#0052ff]/10 p-3 text-sm text-[#0a0b0d]"
+                ? "mb-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground"
                 : "mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
             }
           >
@@ -212,11 +212,11 @@ export function RegisterForm({ redirectTo }: { redirectTo: string }) {
           <SubmitButton />
         </form>
 
-        <p className="text-center text-sm text-gray-600 mt-6">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
             href={loginHref}
-            className="text-[#0052ff] font-medium hover:text-[#0052ff]/80 transition-colors"
+            className="font-medium text-primary transition-colors hover:text-primary/80"
           >
             Login
           </Link>

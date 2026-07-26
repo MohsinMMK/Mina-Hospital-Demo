@@ -48,8 +48,8 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-foreground">
+        <div className="container-page">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               About MINA Hospitals
@@ -57,7 +57,7 @@ export default function AboutPage() {
             <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Your Trusted Healthcare Partner Since 2009
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-white/70 text-lg">
               MINA Super & Multi Speciality Hospitals has been serving the Hyderabad community
               with dedication, compassion, and excellence in healthcare for over 15 years.
             </p>
@@ -67,7 +67,7 @@ export default function AboutPage() {
 
       {/* Story Section */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <span className="eyebrow">
@@ -76,7 +76,7 @@ export default function AboutPage() {
               <h2 className="font-display text-3xl md:text-4xl font-normal text-primary mt-3 mb-6">
                 A Legacy of Healing
               </h2>
-              <div className="space-y-4 text-gray-600">
+              <div className="space-y-4 text-muted-foreground">
                 <p>
                   Founded in 2009, MINA Hospital started with a simple mission: to provide
                   affordable, quality healthcare to every individual regardless of their
@@ -114,10 +114,10 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
+      <section className="py-20 bg-muted">
+        <div className="container-page">
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-0 shadow-lg">
+            <Card>
               <CardContent className="p-8">
                 <div className="w-14 h-14 bg-secondary rounded-3xl flex items-center justify-center mb-6">
                   <Target className="h-7 w-7 text-primary" />
@@ -125,7 +125,7 @@ export default function AboutPage() {
                 <h3 className="font-display text-2xl font-normal text-primary mb-4">
                   Our Mission
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   To deliver compassionate, patient-centered healthcare of the highest quality,
                   making advanced medical treatments accessible and affordable to all sections
                   of society. We aim to be a healing sanctuary where every patient feels
@@ -133,7 +133,7 @@ export default function AboutPage() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-0 shadow-lg">
+            <Card>
               <CardContent className="p-8">
                 <div className="w-14 h-14 bg-secondary rounded-3xl flex items-center justify-center mb-6">
                   <Eye className="h-7 w-7 text-primary" />
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 <h3 className="font-display text-2xl font-normal text-primary mb-4">
                   Our Vision
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-muted-foreground">
                   To be recognized as the leading healthcare institution in South India,
                   known for clinical excellence, innovative treatments, and unwavering
                   commitment to patient welfare. We envision a healthier community where
@@ -155,7 +155,7 @@ export default function AboutPage() {
 
       {/* Values */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="eyebrow">
               What We Stand For
@@ -163,20 +163,20 @@ export default function AboutPage() {
             <h2 className="font-display text-3xl md:text-4xl font-normal text-primary mt-3 mb-4">
               Our Core Values
             </h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-muted-foreground text-lg">
               These principles guide every decision we make and every interaction we have
               with our patients and community.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value) => (
-              <Card key={value.title} className="text-center border-0 shadow-md hover:shadow-lg transition-shadow">
+              <Card key={value.title} className="text-center transition-colors hover:border-primary/30 hover:bg-primary/5">
                 <CardContent className="p-6">
                   <div className="w-16 h-16 bg-secondary rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <value.icon className="h-8 w-8 text-primary" />
                   </div>
                   <h3 className="font-semibold text-lg text-primary mb-2">{value.title}</h3>
-                  <p className="text-gray-600 text-sm">{value.description}</p>
+                  <p className="text-muted-foreground text-sm">{value.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -185,8 +185,8 @@ export default function AboutPage() {
       </section>
 
       {/* Achievements */}
-      <section className="py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="py-20 bg-foreground">
+        <div className="container-page">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Achievements
@@ -211,11 +211,11 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="py-20">
-        <div className="container mx-auto px-4 text-center">
+        <div className="container-page text-center">
           <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mb-6">
             Ready to Experience Quality Healthcare?
           </h2>
-          <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
             Join the thousands of families who trust MINA Hospital for their healthcare needs.
             Book your appointment today.
           </p>

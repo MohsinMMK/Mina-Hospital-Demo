@@ -3,6 +3,9 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode
 }) {
-  // Auth pages have their own layout without the main header/footer
-  return <>{children}</>
+  return (
+    <main id="main-content" className="min-h-screen bg-background">
+      {children}
+    </main>
+  )
 }

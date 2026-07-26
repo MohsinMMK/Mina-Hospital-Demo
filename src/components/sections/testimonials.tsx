@@ -1,9 +1,14 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import gsap from "gsap"
+import { useGSAP } from "@gsap/react"
+
+import { MotionSection } from "@/components/motion/motion-section"
+
+gsap.registerPlugin(useGSAP)
 
 const testimonials = [
   { id: 1, name: "Srinivas Rao", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80", rating: 5, text: "The care I received at MINA Hospital was exceptional. Dr. Rajesh and his team were professional and compassionate. Facilities are world-class and staff made me feel comfortable throughout my treatment.", treatment: "Cardiac Care" },
@@ -12,56 +17,123 @@ const testimonials = [
   { id: 4, name: "Padma Reddy", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150&q=80", rating: 5, text: "Emergency care at MINA Hospital saved my father's life. Response time was incredible and doctors worked tirelessly.", treatment: "Emergency Care" },
 ]
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
 export function Testimonials() {
   const [current, setCurrent] = useState(0)
-  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length)
-  const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length)
+  const card = useRef<HTMLDivElement>(null)
+  const direction = useRef(1)
+  const transition = useRef<gsap.core.Tween | null>(null)
+
+  useGSAP(
+    () => {
+      if (!card.current || prefersReducedMotion()) return
+
+      gsap.fromTo(
+        card.current,
+        { autoAlpha: 0, x: direction.current * 32 },
+        { autoAlpha: 1, x: 0, duration: 0.34, ease: "power4.out", clearProps: "opacity,visibility,transform" },
+      )
+    },
+    { scope: card, dependencies: [current], revertOnUpdate: true },
+  )
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const stopActiveMotion = () => {
+      if (!media.matches) return
+
+      transition.current?.kill()
+      transition.current = null
+      if (card.current) {
+        gsap.set(card.current, { clearProps: "opacity,visibility,transform" })
+      }
+    }
+
+    media.addEventListener("change", stopActiveMotion)
+    return () => {
+      media.removeEventListener("change", stopActiveMotion)
+      transition.current?.kill()
+    }
+  }, [])
+
+  const showTestimonial = (index: number, nextDirection: number) => {
+    if (index === current) return
+
+    direction.current = nextDirection
+    transition.current?.kill()
+
+    if (!card.current || prefersReducedMotion()) {
+      setCurrent(index)
+      return
+    }
+
+    transition.current = gsap.to(card.current, {
+      autoAlpha: 0,
+      x: nextDirection * -24,
+      duration: 0.18,
+      ease: "power2.in",
+      onComplete: () => setCurrent(index),
+    })
+  }
+
+  const next = () => showTestimonial((current + 1) % testimonials.length, 1)
+  const previous = () => showTestimonial((current - 1 + testimonials.length) % testimonials.length, -1)
+  const testimonial = testimonials[current]
 
   return (
-    <section className="section-pad bg-white">
+    <MotionSection className="section-pad bg-white">
       <div className="container-page">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="eyebrow">Testimonials</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-display display-lg mt-5 text-foreground">
+        <div data-motion-copy className="mx-auto mb-16 max-w-3xl text-center">
+          <span className="eyebrow">Testimonials</span>
+          <h2 className="font-display display-lg mt-5 text-foreground">
             Patient stories with quiet confidence.
-          </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="body-copy mt-5 text-lg">
+          </h2>
+          <p className="body-copy mt-5 text-lg">
             Real experiences from people who trusted MINA with important moments of care.
-          </motion.p>
+          </p>
         </div>
 
-        <div className="relative mx-auto max-w-4xl">
-          <AnimatePresence mode="wait">
-            <motion.div key={current} initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }} transition={{ duration: 0.25 }} className="card-surface p-8 md:p-12">
-              <Quote className="mb-8 h-12 w-12 text-primary/20" />
-              <p className="text-xl leading-9 text-foreground md:text-2xl">&ldquo;{testimonials[current].text}&rdquo;</p>
-              <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="relative h-16 w-16 overflow-hidden rounded-full bg-secondary">
-                    <Image src={testimonials[current].image} alt={testimonials[current].name} fill sizes="64px" className="object-cover" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground">{testimonials[current].name}</h4>
-                    <p className="text-sm text-muted-foreground">{testimonials[current].treatment}</p>
-                    <div className="mt-1 flex items-center gap-1">
-                      {[...Array(testimonials[current].rating)].map((_, i) => <Star key={i} className="h-4 w-4 fill-primary text-primary" />)}
-                    </div>
-                  </div>
+        <div data-motion-item className="relative mx-auto max-w-4xl">
+          <div ref={card} className="card-surface p-8 md:p-12">
+            <Quote className="mb-8 h-12 w-12 text-primary/20" />
+            <p className="text-xl leading-9 text-foreground md:text-2xl">&ldquo;{testimonial.text}&rdquo;</p>
+            <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <div className="relative h-16 w-16 overflow-hidden rounded-full bg-secondary">
+                  <Image src={testimonial.image} alt={testimonial.name} fill sizes="64px" className="object-cover" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <button onClick={prev} aria-label="Previous testimonial" className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:bg-primary hover:text-white"><ChevronLeft className="h-5 w-5" /></button>
-                  <button onClick={next} aria-label="Next testimonial" className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-[#003ecc]"><ChevronRight className="h-5 w-5" /></button>
+                <div>
+                  <h4 className="font-semibold text-foreground">{testimonial.name}</h4>
+                  <p className="text-sm text-muted-foreground">{testimonial.treatment}</p>
+                  <div className="mt-1 flex items-center gap-1" aria-label={`${testimonial.rating} out of 5 stars`}>
+                    {Array.from({ length: testimonial.rating }, (_, index) => (
+                      <Star key={index} className="h-4 w-4 fill-primary text-primary" aria-hidden="true" />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+              <div className="flex items-center gap-3">
+                <button onClick={previous} aria-label="Previous testimonial" className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:bg-primary hover:text-white"><ChevronLeft className="h-5 w-5" /></button>
+                <button onClick={next} aria-label="Next testimonial" className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-[#003ecc]"><ChevronRight className="h-5 w-5" /></button>
+              </div>
+            </div>
+          </div>
           <div className="mt-8 flex justify-center gap-2">
-            {testimonials.map((_, index) => (
-              <button key={index} onClick={() => setCurrent(index)} className={`h-2.5 rounded-full transition-all ${index === current ? "w-8 bg-primary" : "w-2.5 bg-secondary"}`} aria-label={`Go to testimonial ${index + 1}`} />
+            {testimonials.map((item, index) => (
+              <button
+                key={item.id}
+                onClick={() => showTestimonial(index, index > current ? 1 : -1)}
+                className={`h-2.5 rounded-full transition-all ${index === current ? "w-8 bg-primary" : "w-2.5 bg-secondary"}`}
+                aria-label={`Go to testimonial ${index + 1}`}
+                aria-current={index === current ? "true" : undefined}
+              />
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

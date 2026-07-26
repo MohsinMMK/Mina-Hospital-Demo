@@ -12,7 +12,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
 import { Calendar } from "@/components/ui/calendar"
 import {
   Select,
@@ -21,7 +20,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { CartoonButton } from "@/components/ui/cartoon-button"
 import { submitAppointmentRequest, type AppointmentActionState } from "@/app/(public)/book-appointment/actions"
 import { siteConfig } from "@/config/site"
 import { PUBLIC_APPOINTMENT_TIME_SLOTS } from "@/lib/data/appointments"
@@ -117,7 +115,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-muted">
       {/* Cal.com-inspired Booking Interface */}
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
 
@@ -125,43 +123,46 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
         {step === 1 && (
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-6">
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="mb-2 text-2xl font-semibold text-foreground md:text-3xl">
                 Book an Appointment
               </h1>
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 Select a doctor to schedule your visit
               </p>
             </div>
 
             {/* Filter Bar */}
-            <div className="bg-white border rounded-3xl p-4 shadow-sm mb-6">
+            <div className="mb-6 rounded-2xl border bg-card p-4">
               <div className="flex flex-col gap-4">
                 {/* Search + Filters Row */}
                 <div className="flex flex-col lg:flex-row gap-3">
                   {/* Search Input */}
                   <div className="relative flex-1 min-w-0 lg:max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                     <Input
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search doctors..."
-                      className="pl-10 h-11 bg-gray-50 border-gray-200"
+                      aria-label="Search doctors"
+                      className="h-11 bg-background pl-10 pr-10"
                     />
                     {searchQuery && (
                       <button
+                        type="button"
                         onClick={() => setSearchQuery("")}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        aria-label="Clear doctor search"
+                        className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <X className="h-4 w-4" />
+                        <X className="h-4 w-4" aria-hidden="true" />
                       </button>
                     )}
                   </div>
 
                   {/* Specialty Filter */}
                   <Select value={selectedSpecialty} onValueChange={setSelectedSpecialty}>
-                    <SelectTrigger className="h-11 w-full lg:w-[200px] bg-gray-50 border-gray-200">
+                    <SelectTrigger className="h-11 w-full bg-background lg:w-[200px]">
                       <div className="flex items-center gap-2">
-                        <User className="h-4 w-4 text-gray-500" />
+                        <User className="h-4 w-4 text-muted-foreground" />
                         <SelectValue placeholder="Specialty" />
                       </div>
                     </SelectTrigger>
@@ -177,9 +178,9 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
 
                   {/* Experience Filter */}
                   <Select value={selectedExperience} onValueChange={setSelectedExperience}>
-                    <SelectTrigger className="h-11 w-full lg:w-[160px] bg-gray-50 border-gray-200">
+                    <SelectTrigger className="h-11 w-full bg-background lg:w-[160px]">
                       <div className="flex items-center gap-2">
-                        <Briefcase className="h-4 w-4 text-gray-500" />
+                        <Briefcase className="h-4 w-4 text-muted-foreground" />
                         <SelectValue placeholder="Experience" />
                       </div>
                     </SelectTrigger>
@@ -199,7 +200,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                       variant="ghost"
                       size="sm"
                       onClick={handleClearFilters}
-                      className="h-11 text-gray-500 hover:text-gray-700"
+                      className="h-11 text-muted-foreground hover:text-foreground"
                     >
                       <X className="h-4 w-4 mr-1" />
                       Clear
@@ -211,39 +212,48 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                 {hasActiveFilters && (
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t">
                     {selectedSpecialty !== "all" && (
-                      <Badge
+                      <Button
+                        type="button"
                         variant="secondary"
-                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
+                        size="sm"
+                        className="h-8 px-3 text-xs"
                         onClick={() => setSelectedSpecialty("all")}
+                        aria-label={`Remove specialty filter: ${selectedSpecialty}`}
                       >
                         <span className="font-medium">Specialty:</span>
-                        <span className="ml-1">{selectedSpecialty}</span>
-                        <X className="h-3 w-3 ml-2" />
-                      </Badge>
+                        <span>{selectedSpecialty}</span>
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </Button>
                     )}
                     {selectedExperience !== "all" && (
-                      <Badge
+                      <Button
+                        type="button"
                         variant="secondary"
-                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
+                        size="sm"
+                        className="h-8 px-3 text-xs"
                         onClick={() => setSelectedExperience("all")}
+                        aria-label="Remove experience filter"
                       >
                         <span className="font-medium">Experience:</span>
-                        <span className="ml-1">{experienceRanges.find(r => r.value === selectedExperience)?.label}</span>
-                        <X className="h-3 w-3 ml-2" />
-                      </Badge>
+                        <span>{experienceRanges.find(r => r.value === selectedExperience)?.label}</span>
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </Button>
                     )}
                     {searchQuery && (
-                      <Badge
+                      <Button
+                        type="button"
                         variant="secondary"
-                        className="bg-secondary text-foreground hover:bg-secondary cursor-pointer px-3 py-1.5"
+                        size="sm"
+                        className="h-8 px-3 text-xs"
                         onClick={() => setSearchQuery("")}
+                        aria-label={`Remove search filter: ${searchQuery}`}
                       >
                         <span className="font-medium">Search:</span>
-                        <span className="ml-1">&quot;{searchQuery}&quot;</span>
-                        <X className="h-3 w-3 ml-2" />
-                      </Badge>
+                        <span>&quot;{searchQuery}&quot;</span>
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </Button>
                     )}
-                    <span className="text-sm text-gray-500 ml-auto">
+                    <span className="ml-auto text-sm text-muted-foreground">
                       {filteredDoctors.length} doctors found
                     </span>
                   </div>
@@ -261,8 +271,8 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     <button
                       key={doc.id}
                       type="button"
-                      className={`w-full cursor-pointer rounded-3xl border bg-card p-4 text-left text-card-foreground shadow transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a0b0d] focus-visible:ring-offset-2 ${
-                        isSelected ? "ring-2 ring-[#0a0b0d] shadow-md" : "hover:border-gray-300"
+                      className={`w-full cursor-pointer rounded-2xl border bg-card p-4 text-left text-card-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                        isSelected ? "border-primary bg-primary/5 ring-2 ring-primary" : "hover:border-primary/30 hover:bg-primary/5"
                       }`}
                       aria-pressed={isSelected}
                       aria-label={`Select ${doc.name}, ${doc.specialty}`}
@@ -277,14 +287,14 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                           className="rounded-full object-cover"
                         />
                         <span className="flex-1 min-w-0">
-                          <span className="block truncate font-semibold text-gray-900">
+                          <span className="block truncate font-semibold text-foreground">
                             {doc.name}
                           </span>
-                          <span className="block text-sm text-gray-500">{doc.specialty}</span>
+                          <span className="block text-sm text-muted-foreground">{doc.specialty}</span>
                           <span className="mt-1 flex items-center gap-2">
                             <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                            <span className="text-xs text-gray-600">{doc.rating}</span>
-                            <span className="text-xs text-gray-400">{doc.experience} yrs</span>
+                            <span className="text-xs text-muted-foreground">{doc.rating}</span>
+                            <span className="text-xs text-muted-foreground">{doc.experience} yrs</span>
                           </span>
                         </span>
                         {isSelected && (
@@ -297,11 +307,11 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
               </div>
             ) : (
               <div className="text-center py-12 bg-white rounded-3xl border">
-                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <User className="h-8 w-8 text-gray-400" />
+                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <User className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">No doctors found</h3>
-                <p className="text-gray-500 mb-4">Try adjusting your filters</p>
+                <h3 className="text-lg font-semibold text-foreground mb-2">No doctors found</h3>
+                <p className="text-muted-foreground mb-4">Try adjusting your filters</p>
                 <Button variant="outline" onClick={handleClearFilters}>
                   Clear Filters
                 </Button>
@@ -309,13 +319,15 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
             )}
 
             {/* Continue Button - Sticky on mobile */}
-            <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t shadow-lg sm:relative sm:bottom-auto sm:left-auto sm:right-auto sm:p-0 sm:bg-transparent sm:border-0 sm:shadow-none sm:mt-8 flex justify-center z-50">
-              <CartoonButton
-                label="Continue"
+            <div className="fixed inset-x-0 bottom-0 z-30 flex justify-center border-t bg-white/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl sm:static sm:mt-8 sm:border-0 sm:bg-transparent sm:p-0">
+              <Button
+                size="lg"
                 onClick={() => setStep(2)}
                 disabled={!selectedDoctor}
                 className="w-full sm:w-auto sm:min-w-[200px]"
-              />
+              >
+                Continue
+              </Button>
             </div>
           </div>
         )}
@@ -340,7 +352,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
               </div>
 
               {/* Right Side - Time Slots */}
-              <div className="relative w-full h-80 sm:h-full sm:w-72 border-t sm:border-t-0 sm:border-l bg-gray-50/50">
+              <div className="relative w-full h-80 sm:h-full sm:w-72 border-t sm:border-t-0 sm:border-l bg-muted/50">
                 <ScrollArea className="h-full">
                   <div className="p-4 space-y-4">
                     {selectedDate ? (
@@ -349,7 +361,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                           <p className="font-medium text-sm">
                             {format(selectedDate, "EEEE, d MMMM")}
                           </p>
-                          <span className="text-xs text-gray-500">{PUBLIC_APPOINTMENT_TIME_SLOTS.length} slots</span>
+                          <span className="text-xs text-muted-foreground">{PUBLIC_APPOINTMENT_TIME_SLOTS.length} slots</span>
                         </div>
                         <div className="grid grid-cols-3 sm:grid-cols-2 gap-2">
                           {PUBLIC_APPOINTMENT_TIME_SLOTS.map((time) => (
@@ -366,17 +378,19 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                         </div>
                         
                         {selectedTime && (
-                          <div className="pt-4 flex justify-center sticky bottom-0 pb-2">
-                             <CartoonButton
-                              label="Continue"
+                          <div className="sticky bottom-0 flex justify-center pt-4 pb-2">
+                            <Button
+                              size="lg"
                               onClick={() => setStep(3)}
-                              className="w-full shadow-lg"
-                            />
+                              className="w-full"
+                            >
+                              Continue
+                            </Button>
                           </div>
                         )}
                       </>
                     ) : (
-                      <div className="h-full flex flex-col items-center justify-center text-center p-4 text-gray-500 opacity-60">
+                      <div className="h-full flex flex-col items-center justify-center text-center p-4 text-muted-foreground opacity-60">
                         <CalendarIcon className="h-10 w-10 mb-3" />
                         <p className="text-sm font-medium">Select a date</p>
                         <p className="text-xs mt-1">to view available times</p>
@@ -396,14 +410,14 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
               {/* Back Button */}
               <button
                 onClick={() => setStep(2)}
-                className="flex items-center gap-2 text-gray-500 hover:text-gray-900 mb-6 transition-colors"
+                className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span className="text-sm">Back</span>
               </button>
 
               {/* Booking Summary */}
-              <div className="bg-gray-50 rounded-3xl p-4 mb-6">
+              <div className="bg-muted rounded-3xl p-4 mb-6">
                 <div className="flex items-center gap-4">
                   <DoctorImage
                     src={doctor.image}
@@ -413,12 +427,12 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                     className="rounded-full object-cover"
                   />
                   <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900">{doctor.name}</h3>
-                    <p className="text-sm text-gray-500">{doctor.specialty}</p>
+                    <h3 className="font-semibold text-foreground">{doctor.name}</h3>
+                    <p className="text-sm text-muted-foreground">{doctor.specialty}</p>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-gray-200 flex flex-wrap gap-4 text-sm">
-                  <div className="flex items-center gap-2 text-gray-600">
+                <div className="mt-4 pt-4 border-t border-border flex flex-wrap gap-4 text-sm">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <CalendarIcon className="h-4 w-4" />
                     <span>
                       {selectedDate.toLocaleDateString('en-US', {
@@ -429,7 +443,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                       })}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-600">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="h-4 w-4" />
                     <span>{selectedTime}</span>
                   </div>
@@ -438,7 +452,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
 
               {/* Contact Form */}
               <div>
-                <h2 className="font-semibold text-gray-900 mb-4">Your Details</h2>
+                <h2 className="font-semibold text-foreground mb-4">Your Details</h2>
                 {formState.message && (
                   <div
                     aria-live="polite"
@@ -557,22 +571,24 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
                   </div>
 
                   <div className="flex justify-center">
-                    <CartoonButton
-                      label={
-                        isPending
-                          ? "Submitting..."
-                          : formState.status === "success"
-                            ? "Request Sent"
-                            : "✓ Confirm Booking"
-                      }
+                    <Button
+                      size="lg"
                       type="submit"
-                      color="bg-[#0a0b0d]"
                       disabled={isPending || formState.status === "success"}
                       className="w-full sm:w-auto sm:min-w-[250px]"
-                    />
+                    >
+                      {formState.status === "success" ? (
+                        <CheckCircle className="h-4 w-4" aria-hidden="true" />
+                      ) : null}
+                      {isPending
+                        ? "Submitting..."
+                        : formState.status === "success"
+                          ? "Request Sent"
+                          : "Confirm Booking"}
+                    </Button>
                   </div>
 
-                  <p className="text-xs text-center text-gray-500">
+                  <p className="text-xs text-center text-muted-foreground">
                     By booking, you agree to our terms of service and privacy policy
                   </p>
                 </form>
@@ -583,7 +599,7 @@ export function BookAppointmentClient({ doctors }: { doctors: PublicDoctor[] }) 
 
         {/* Help Section */}
         <div className="text-center mt-12">
-          <p className="text-gray-500 text-sm">
+          <p className="text-muted-foreground text-sm">
             Need help? Call us at{" "}
             <a
               href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}

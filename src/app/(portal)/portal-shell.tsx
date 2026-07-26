@@ -11,10 +11,10 @@ import {
   User,
   LogOut,
   Menu,
-  Bell,
   ChevronRight,
 } from "lucide-react"
 
+import { BrandMark } from "@/components/layout/brand-mark"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -44,7 +44,7 @@ function UserAvatar({ portalUser, className }: { portalUser: PortalUser; classNa
   return (
     <Avatar className={className}>
       {portalUser.avatarUrl ? <AvatarImage src={portalUser.avatarUrl} alt="" /> : null}
-      <AvatarFallback className="bg-[#0a0b0d] text-white">
+      <AvatarFallback className="bg-primary text-primary-foreground">
         {portalUser.initials}
       </AvatarFallback>
     </Avatar>
@@ -64,18 +64,8 @@ function Sidebar({
 
   return (
     <div className={cn("flex h-full flex-col", className)}>
-      <div className="border-b p-6">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-3xl bg-[#0a0b0d]">
-            <span className="text-xl font-bold text-white">M</span>
-          </div>
-          <div>
-            <h1 className="font-display text-lg font-semibold text-[#0a0b0d]">
-              MINA Hospitals
-            </h1>
-            <p className="text-xs text-muted-foreground">Patient Portal</p>
-          </div>
-        </Link>
+      <div className="border-b p-5">
+        <BrandMark href="/dashboard" context="Patient Portal" />
       </div>
 
       <nav className="flex-1 space-y-1 p-4" aria-label="Patient portal navigation">
@@ -87,10 +77,10 @@ function Sidebar({
               href={item.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-3xl px-4 py-3 text-sm font-medium transition-colors",
+                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isActive
-                  ? "bg-[#0a0b0d] text-white"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
               )}
             >
               <item.icon className="h-5 w-5" aria-hidden="true" />
@@ -132,13 +122,13 @@ export function PortalShell({ children, portalUser, logoutAction }: PortalShellP
   const currentPage = navigation.find((item) => isActiveRoute(pathname, item.href))
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <aside className="fixed bottom-0 left-0 top-0 hidden w-64 border-r bg-white lg:block">
+    <div className="product-shell min-h-screen bg-muted">
+      <aside className="fixed bottom-0 left-0 top-0 hidden w-64 border-r bg-card lg:block">
         <Sidebar portalUser={portalUser} logoutAction={logoutAction} />
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-40 border-b bg-white">
+        <header className="sticky top-0 z-40 border-b bg-card/95 backdrop-blur-xl">
           <div className="flex h-16 items-center justify-between px-4 lg:px-8">
             <div className="flex items-center gap-4">
               <Sheet>
@@ -162,17 +152,11 @@ export function PortalShell({ children, portalUser, logoutAction }: PortalShellP
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
-                <Bell className="h-5 w-5" aria-hidden="true" />
-                <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-secondary0" />
-              </Button>
-              <UserAvatar portalUser={portalUser} className="h-8 w-8 lg:hidden" />
-            </div>
+            <UserAvatar portalUser={portalUser} className="h-8 w-8 lg:hidden" />
           </div>
         </header>
 
-        <main className="p-4 lg:p-8">{children}</main>
+        <main id="main-content" data-motion-content className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   )

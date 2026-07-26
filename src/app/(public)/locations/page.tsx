@@ -33,8 +33,8 @@ export default function LocationsPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-foreground">
+        <div className="container-page">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Our Locations
@@ -42,7 +42,7 @@ export default function LocationsPage() {
             <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               Find Us Near You
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-white/70 text-lg">
               MINA Hospitals has two convenient locations in Hyderabad to serve you better. 
               Both branches offer comprehensive healthcare services with modern facilities 
               and experienced medical professionals.
@@ -53,12 +53,12 @@ export default function LocationsPage() {
 
       {/* Locations Grid */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-8">
             {siteConfig.locations.map((location, index) => (
-              <Card key={location.name} className="overflow-hidden group hover:shadow-xl transition-shadow duration-300">
+              <Card key={location.name} className="group overflow-hidden transition-colors duration-200 hover:border-primary/30">
                 {/* Map Embed */}
-                <div className="aspect-video bg-gray-100 relative overflow-hidden">
+                <div className="aspect-video bg-secondary relative overflow-hidden">
                   <iframe
                     src={`https://www.google.com/maps?q=${location.coordinates.lat},${location.coordinates.lng}&z=15&output=embed`}
                     className="w-full h-full border-0"
@@ -68,7 +68,7 @@ export default function LocationsPage() {
                     title={`Map of ${location.name}`}
                   />
                   {/* Location Badge */}
-                  <div className="absolute top-4 left-4 bg-[#0a0b0d] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+                  <div className="absolute left-4 top-4 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background">
                     {index === 0 ? "Main Branch" : "Branch 2"}
                   </div>
                 </div>
@@ -86,8 +86,8 @@ export default function LocationsPage() {
                         <MapPin className="h-5 w-5 text-foreground" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">Address</p>
-                        <p className="text-gray-600">
+                        <p className="font-medium text-foreground">Address</p>
+                        <p className="text-muted-foreground">
                           {location.address}, {location.city}, {location.state} - {location.pincode}
                         </p>
                       </div>
@@ -98,7 +98,7 @@ export default function LocationsPage() {
                         <Phone className="h-5 w-5 text-foreground" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">Phone</p>
+                        <p className="font-medium text-foreground">Phone</p>
                         <a
                           href={`tel:${location.phone.replace(/\s/g, "")}`}
                           className="text-primary hover:underline font-medium"
@@ -113,9 +113,9 @@ export default function LocationsPage() {
                         <Clock className="h-5 w-5 text-foreground" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">Working Hours</p>
-                        <p className="text-gray-600">OPD: {siteConfig.workingHours.opd}</p>
-                        <p className="text-gray-600">Emergency: {siteConfig.workingHours.emergency}</p>
+                        <p className="font-medium text-foreground">Working Hours</p>
+                        <p className="text-muted-foreground">OPD: {siteConfig.workingHours.opd}</p>
+                        <p className="text-muted-foreground">Emergency: {siteConfig.workingHours.emergency}</p>
                       </div>
                     </div>
                   </div>
@@ -147,13 +147,13 @@ export default function LocationsPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
+      <section className="py-16 bg-muted">
+        <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="font-display text-3xl font-normal text-foreground mb-4">
               What We Offer at Both Locations
             </h2>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Both our hospitals are equipped with modern facilities to provide you the best healthcare experience.
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function LocationsPage() {
                     <feature.icon className="h-7 w-7 text-foreground" />
                   </div>
                   <h3 className="font-semibold text-foreground mb-2">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm">{feature.description}</p>
+                  <p className="text-muted-foreground text-sm">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -175,12 +175,12 @@ export default function LocationsPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4 text-center">
+      <section className="py-16 bg-foreground">
+        <div className="container-page text-center">
           <h2 className="font-display text-2xl md:text-3xl font-normal text-white mb-4">
             Need Immediate Assistance?
           </h2>
-          <p className="text-gray-300 mb-8 max-w-xl mx-auto">
+          <p className="text-white/70 mb-8 max-w-xl mx-auto">
             Our emergency services are available 24/7 at both locations. Don&apos;t hesitate to reach out.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

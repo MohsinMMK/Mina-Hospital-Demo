@@ -16,8 +16,8 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-foreground">
+        <div className="container-page">
           <div className="max-w-3xl">
             <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
               Contact Us
@@ -25,7 +25,7 @@ export default function ContactPage() {
             <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-3 mb-6">
               We&apos;re Here to Help
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-white/70 text-lg">
               Have questions about our services or need assistance? Our team is ready
               to help you. Reach out to us through any of the channels below.
             </p>
@@ -35,7 +35,7 @@ export default function ContactPage() {
 
       {/* Contact Info & Form */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Contact Info */}
             <div className="space-y-6">
@@ -49,11 +49,11 @@ export default function ContactPage() {
                       <h3 className="font-semibold text-foreground mb-1">Phone</h3>
                       <a
                         href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                        className="text-gray-600 hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors"
                       >
                         {siteConfig.contact.phone}
                       </a>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         Mon-Sat: 8AM - 9PM
                       </p>
                     </div>
@@ -71,11 +71,11 @@ export default function ContactPage() {
                       <h3 className="font-semibold text-primary mb-1">Emergency</h3>
                       <a
                         href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}
-                        className="text-gray-600 hover:text-primary transition-colors font-medium"
+                        className="text-muted-foreground hover:text-primary transition-colors font-medium"
                       >
                         {siteConfig.contact.emergencyPhone}
                       </a>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         Available 24/7
                       </p>
                     </div>
@@ -93,11 +93,11 @@ export default function ContactPage() {
                       <h3 className="font-semibold text-foreground mb-1">Email</h3>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-gray-600 hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors"
                       >
                         {siteConfig.contact.email}
                       </a>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         We reply within 24 hours
                       </p>
                     </div>
@@ -117,11 +117,11 @@ export default function ContactPage() {
                         href={`https://wa.me/${siteConfig.contact.whatsapp?.replace(/\D/g, "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-600 hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors"
                       >
                         Chat with us
                       </a>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-muted-foreground mt-1">
                         Quick responses
                       </p>
                     </div>
@@ -137,9 +137,9 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Working Hours</h3>
-                      <p className="text-gray-600">OPD: {siteConfig.workingHours.opd}</p>
-                      <p className="text-gray-600">Emergency: {siteConfig.workingHours.emergency}</p>
-                      <p className="text-gray-600">Pharmacy: {siteConfig.workingHours.pharmacy}</p>
+                      <p className="text-muted-foreground">OPD: {siteConfig.workingHours.opd}</p>
+                      <p className="text-muted-foreground">Emergency: {siteConfig.workingHours.emergency}</p>
+                      <p className="text-muted-foreground">Pharmacy: {siteConfig.workingHours.pharmacy}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -153,7 +153,7 @@ export default function ContactPage() {
                   <h2 className="font-display text-2xl font-normal text-foreground mb-2">
                     Send Us a Message
                   </h2>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-muted-foreground mb-6">
                     Fill out the form below and we&apos;ll get back to you as soon as possible.
                   </p>
 
@@ -166,8 +166,8 @@ export default function ContactPage() {
       </section>
 
       {/* Locations */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
+      <section className="py-20 bg-muted">
+        <div className="container-page">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="eyebrow">
               Our Locations
@@ -175,7 +175,7 @@ export default function ContactPage() {
             <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mt-3 mb-4">
               Visit Us
             </h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-muted-foreground text-lg">
               We have two convenient locations in Hyderabad to serve you better.
             </p>
           </div>
@@ -183,9 +183,9 @@ export default function ContactPage() {
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {siteConfig.locations.map((location) => (
               <Card key={location.name} className="overflow-hidden">
-                <div className="aspect-video bg-gray-200 relative">
+                <div className="aspect-video bg-secondary relative">
                   <iframe
-                    src={`https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY&q=${encodeURIComponent(location.address + ", " + location.city)}`}
+                    src={`https://www.google.com/maps?q=${location.coordinates.lat},${location.coordinates.lng}&z=15&output=embed`}
                     className="w-full h-full border-0"
                     allowFullScreen
                     loading="lazy"
@@ -197,7 +197,7 @@ export default function ContactPage() {
                   <h3 className="font-semibold text-xl text-foreground mb-3">
                     {location.name}
                   </h3>
-                  <div className="space-y-2 text-gray-600">
+                  <div className="space-y-2 text-muted-foreground">
                     <div className="flex items-start gap-2">
                       <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <span>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { Menu, Phone, Clock, MapPin } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { BrandMark } from "@/components/layout/brand-mark"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { siteConfig } from "@/config/site"
@@ -70,43 +71,42 @@ export function Header() {
       <nav className={cn("border-b border-border transition-shadow duration-300", isScrolled && "shadow-[0_4px_12px_rgba(0,0,0,0.04)]")}>
         <div className="container-page">
           <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="flex items-center gap-3" aria-label="MINA Hospitals home">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-semibold text-white">M</div>
-              <div className="leading-tight">
-                <p className="text-base font-semibold tracking-tight text-primary sm:text-lg">MINA Hospitals</p>
-                <p className="hidden text-xs text-muted-foreground sm:block">Super & Multi Speciality</p>
-              </div>
-            </Link>
+            <BrandMark />
 
             <div className="hidden items-center gap-1 lg:flex">
-              {navigation.map((item) => (
-                <div key={item.name} className="group relative">
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary",
-                      pathname === item.href && "bg-secondary text-primary"
-                    )}
-                  >
-                    {item.name}
-                  </Link>
-                  {item.children && (
-                    <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                      <div className="min-w-[240px] rounded-3xl border border-border bg-white p-2 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.name}
-                            href={child.href}
-                            className="block rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-                          >
-                            {child.name}
-                          </Link>
-                        ))}
+              {navigation.map((item) => {
+                const isCurrent = pathname === item.href
+                  || item.children?.some((child) => pathname === child.href)
+
+                return (
+                  <div key={item.name} className="group relative">
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        isCurrent && "bg-secondary text-primary"
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                    {item.children && (
+                      <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                        <div className="min-w-[240px] rounded-2xl border border-border bg-white p-2 shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.name}
+                              href={child.href}
+                              className="block rounded-lg px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:bg-secondary focus-visible:text-primary focus-visible:outline-none"
+                            >
+                              {child.name}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+                    )}
+                  </div>
+                )
+              })}
             </div>
 
             <div className="flex items-center gap-3">
@@ -130,17 +130,32 @@ export function Header() {
                   <SheetTitle className="text-left text-2xl font-normal tracking-tight">Menu</SheetTitle>
                   <div className="mt-8 flex flex-col gap-2">
                     {navigation.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setIsOpen(false)}
-                        className={cn(
-                          "rounded-full px-4 py-3 text-base font-medium transition-colors",
-                          pathname === item.href ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary hover:text-primary"
-                        )}
-                      >
-                        {item.name}
-                      </Link>
+                      <div key={item.name}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setIsOpen(false)}
+                          className={cn(
+                            "block rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                            pathname === item.href ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary hover:text-primary"
+                          )}
+                        >
+                          {item.name}
+                        </Link>
+                        {item.children ? (
+                          <div className="ml-4 mt-1 border-l border-border pl-3">
+                            {item.children.slice(1).map((child) => (
+                              <Link
+                                key={child.name}
+                                href={child.href}
+                                onClick={() => setIsOpen(false)}
+                                className="block rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-primary"
+                              >
+                                {child.name}
+                              </Link>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
                     ))}
                     <div className="mt-4 space-y-3 border-t border-border pt-4">
                       <Button className="w-full" asChild>

@@ -21,16 +21,15 @@ export function PortalPlaceholderPage({
     <div className="mx-auto max-w-3xl">
       <Card>
         <CardHeader>
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-3xl bg-[#0a0b0d]/10">
-            <Icon className="h-6 w-6 text-[#0a0b0d]" aria-hidden="true" />
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+            <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
           </div>
           <CardTitle>{title}</CardTitle>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            This protected portal section is ready for live patient data once
-            matching Supabase records and workflows are connected.
+            New information will appear here when it becomes available. Contact the hospital team if you expected to see something.
           </p>
           {actionHref && actionLabel ? (
             <Button asChild>

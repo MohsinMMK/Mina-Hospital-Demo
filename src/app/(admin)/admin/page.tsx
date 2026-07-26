@@ -81,7 +81,7 @@ export default async function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0a0b0d]">Dashboard</h1>
+          <h1 className="text-2xl font-semibold text-foreground">Dashboard</h1>
           <p className="text-muted-foreground">
             Live admin overview from protected Supabase tables.
           </p>
@@ -97,10 +97,10 @@ export default async function AdminDashboardPage() {
       </div>
 
       {data.errors.length > 0 && (
-        <Card className="border-yellow-200 bg-yellow-50">
+        <Card className="border-warning/20 bg-warning-muted">
           <CardContent className="p-4">
-            <p className="font-medium text-yellow-900">Some admin data could not load.</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-yellow-800">
+            <p className="font-medium text-warning">Some admin data could not load.</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-warning">
               {data.errors.map((error) => (
                 <li key={error}>{error}</li>
               ))}
@@ -114,13 +114,13 @@ export default async function AdminDashboardPage() {
           <Card key={stat.title}>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#0a0b0d]/10">
-                  <stat.icon className="h-6 w-6 text-[#0a0b0d]" aria-hidden="true" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+                  <stat.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <Badge variant="outline">Live</Badge>
               </div>
               <div className="mt-4">
-                <p className="text-2xl font-bold text-[#0a0b0d]">{stat.value}</p>
+                <p className="font-number text-2xl font-semibold text-foreground">{stat.value}</p>
                 <p className="text-sm font-medium">{stat.title}</p>
                 <p className="mt-1 text-xs text-muted-foreground">{stat.description}</p>
               </div>
@@ -150,11 +150,11 @@ export default async function AdminDashboardPage() {
                   {data.recentRequests.map((request) => (
                     <div
                       key={request.id}
-                      className="flex flex-col gap-4 rounded-3xl border bg-gray-50/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-4 rounded-xl border bg-muted/50 p-4 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="flex items-center gap-4">
                         <Avatar className="h-10 w-10">
-                          <AvatarFallback className="bg-[#0a0b0d] text-white">
+                          <AvatarFallback className="bg-primary text-primary-foreground">
                             {getInitials(request.patientName)}
                           </AvatarFallback>
                         </Avatar>
@@ -210,7 +210,7 @@ export default async function AdminDashboardPage() {
                 data.doctors.map((doctor, index) => (
                   <div
                     key={doctor.id}
-                    className="flex items-center gap-4 rounded-3xl p-3 hover:bg-gray-50"
+                    className="flex items-center gap-4 rounded-xl p-3 hover:bg-muted"
                   >
                     <span className="w-6 text-lg font-bold text-muted-foreground">
                       #{index + 1}

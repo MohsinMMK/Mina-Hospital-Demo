@@ -64,20 +64,20 @@ export default async function SpecialtyPage({
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4">
+      <section className="relative py-20 bg-foreground">
+        <div className="container-page">
           {/* Back Button */}
           <Link 
             href="/services"
-            className="inline-flex items-center text-gray-300 hover:text-white mb-6 transition-colors"
+            className="inline-flex items-center text-white/70 hover:text-white mb-6 transition-colors"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Services
           </Link>
           
           <div className="flex flex-col md:flex-row md:items-center gap-6">
-            <div className={`w-20 h-20 rounded-2xl ${specialty.color} flex items-center justify-center shrink-0`}>
-              <IconComponent className="h-10 w-10" />
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+              <IconComponent className="h-10 w-10" aria-hidden="true" />
             </div>
             <div>
               <span className="text-white/70 font-semibold text-sm uppercase tracking-wider">
@@ -86,7 +86,7 @@ export default async function SpecialtyPage({
               <h1 className="font-display text-4xl md:text-5xl font-normal text-white mt-2 mb-4">
                 {specialty.name}
               </h1>
-              <p className="text-gray-300 text-lg max-w-2xl">
+              <p className="text-white/70 text-lg max-w-2xl">
                 {specialty.shortDescription}
               </p>
             </div>
@@ -96,14 +96,14 @@ export default async function SpecialtyPage({
 
       {/* About Section */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Description */}
             <div>
               <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-6">
                 About Our {specialty.name} Department
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
+              <p className="text-muted-foreground text-lg leading-relaxed mb-8">
                 {specialty.fullDescription}
               </p>
               <div className="flex flex-wrap gap-4">
@@ -123,7 +123,7 @@ export default async function SpecialtyPage({
             </div>
 
             {/* Key Features */}
-            <div className="bg-gray-50 rounded-2xl p-8">
+            <div className="bg-muted rounded-2xl p-8">
               <h3 className="font-semibold text-xl text-foreground mb-6">
                 Key Features
               </h3>
@@ -131,7 +131,7 @@ export default async function SpecialtyPage({
                 {specialty.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{feature}</span>
+                    <span className="text-foreground/80">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -142,18 +142,18 @@ export default async function SpecialtyPage({
 
       {/* Doctors Section */}
       {specialtyDoctors.length > 0 && (
-        <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
+        <section className="py-16 bg-muted">
+          <div className="container-page">
             <div className="text-center mb-12">
               <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-4">
                 Our {specialty.name} Specialists
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-muted-foreground max-w-2xl mx-auto">
                 Meet our experienced team of specialists dedicated to providing the best care in {specialty.name.toLowerCase()}.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-6">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {specialtyDoctors.slice(0, 12).map((doctor) => (
                 <DoctorCard key={doctor.id} doctor={doctor} />
               ))}
@@ -175,7 +175,7 @@ export default async function SpecialtyPage({
 
       {/* Procedures Section */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <h2 className="font-display text-2xl md:text-3xl font-normal text-foreground mb-8 text-center">
             Services & Procedures
           </h2>
@@ -183,13 +183,13 @@ export default async function SpecialtyPage({
             {specialty.procedures.map((procedure, index) => (
               <div 
                 key={index}
-                className="bg-gray-50 rounded-3xl p-4 shadow-sm border hover:shadow-md transition-shadow"
+                className="rounded-xl border bg-card p-4 transition-colors hover:border-primary/30 hover:bg-primary/5"
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-3xl ${specialty.color} flex items-center justify-center shrink-0`}>
-                    <Stethoscope className="h-5 w-5" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Stethoscope className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-medium text-gray-800">{procedure}</span>
+                  <span className="font-medium text-foreground">{procedure}</span>
                 </div>
               </div>
             ))}
@@ -200,15 +200,15 @@ export default async function SpecialtyPage({
       {/* No Doctors Message for Diagnostic Departments */}
       {specialtyDoctors.length === 0 && (
         <section className="py-16">
-          <div className="container mx-auto px-4 text-center">
+          <div className="container-page text-center">
             <div className="max-w-xl mx-auto">
-              <div className={`w-16 h-16 rounded-full ${specialty.color} flex items-center justify-center mx-auto mb-6`}>
-                <IconComponent className="h-8 w-8" />
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <IconComponent className="h-8 w-8" aria-hidden="true" />
               </div>
               <h2 className="font-display text-2xl font-normal text-foreground mb-4">
                 {specialty.name} Services
               </h2>
-              <p className="text-gray-600 mb-8">
+              <p className="text-muted-foreground mb-8">
                 Our {specialty.name.toLowerCase()} services are available through our central facilities. 
                 For more information or to schedule a service, please contact us or book an appointment.
               </p>
@@ -226,12 +226,12 @@ export default async function SpecialtyPage({
       )}
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#0a0b0d]">
-        <div className="container mx-auto px-4 text-center">
+      <section className="py-20 bg-foreground">
+        <div className="container-page text-center">
           <h2 className="font-display text-3xl md:text-4xl font-normal text-white mb-6">
             Ready to Get Expert {specialty.name} Care?
           </h2>
-          <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-white/70 text-lg mb-8 max-w-2xl mx-auto">
             Book an appointment with our specialists today and take the first step towards better health.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

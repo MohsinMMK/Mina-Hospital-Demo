@@ -73,8 +73,8 @@ export default function EmergencyPage() {
   return (
     <div className="min-h-screen">
       {/* Emergency Banner */}
-      <section className="bg-[#0a0b0d] text-white py-6">
-        <div className="container mx-auto px-4">
+      <section className="bg-foreground text-white py-6">
+        <div className="container-page">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <AlertTriangle className="h-8 w-8 animate-pulse" />
@@ -100,7 +100,7 @@ export default function EmergencyPage() {
 
       {/* Main Content */}
       <section className="py-20">
-        <div className="container mx-auto px-4">
+        <div className="container-page">
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Left Content */}
             <div className="lg:col-span-2 space-y-12">
@@ -112,7 +112,7 @@ export default function EmergencyPage() {
                 <h2 className="font-display text-3xl md:text-4xl font-normal text-foreground mt-3 mb-6">
                   Round-the-Clock Emergency Services
                 </h2>
-                <p className="text-gray-600 text-lg mb-6">
+                <p className="text-muted-foreground text-lg mb-6">
                   Our emergency department is equipped with state-of-the-art facilities and
                   staffed by experienced emergency medicine specialists, nurses, and support
                   staff who are trained to handle all types of medical emergencies.
@@ -150,7 +150,7 @@ export default function EmergencyPage() {
                             <h4 className="font-semibold text-foreground mb-1">
                               {service.title}
                             </h4>
-                            <p className="text-sm text-gray-600">{service.description}</p>
+                            <p className="text-sm text-muted-foreground">{service.description}</p>
                           </div>
                         </div>
                       </CardContent>
@@ -166,14 +166,14 @@ export default function EmergencyPage() {
                 </h3>
                 <Card className="border-border bg-secondary/50">
                   <CardContent className="p-6">
-                    <p className="text-gray-700 mb-4">
+                    <p className="text-foreground/80 mb-4">
                       Seek emergency care immediately if you or someone experiences:
                     </p>
                     <ul className="space-y-2">
                       {whenToVisit.map((item) => (
                         <li key={item} className="flex items-start gap-2">
                           <ChevronRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                          <span className="text-gray-700">{item}</span>
+                          <span className="text-foreground/80">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -185,7 +185,7 @@ export default function EmergencyPage() {
             {/* Right Sidebar */}
             <div className="space-y-6">
               {/* Emergency Contact Card */}
-              <Card className="bg-[#0a0b0d] text-white border-0">
+              <Card className="bg-foreground text-white border-0">
                 <CardContent className="p-6">
                   <h3 className="font-display text-xl font-normal mb-4">
                     Emergency Hotline
@@ -214,7 +214,7 @@ export default function EmergencyPage() {
                     {siteConfig.locations.map((location) => (
                       <div key={location.name} className="border-b pb-4 last:border-0 last:pb-0">
                         <h4 className="font-medium text-foreground">{location.name}</h4>
-                        <div className="flex items-start gap-2 text-sm text-gray-600 mt-1">
+                        <div className="flex items-start gap-2 text-sm text-muted-foreground mt-1">
                           <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
                           <span>{location.address}, {location.city}</span>
                         </div>

@@ -1,8 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
 
+import { MotionSection } from "@/components/motion/motion-section"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 
@@ -17,20 +17,20 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="section-pad bg-[#f7f7f7]">
+    <MotionSection className="section-pad bg-[#f7f7f7]">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div className="lg:sticky lg:top-28">
-          <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="eyebrow">FAQ</motion.span>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-display display-lg mt-5 text-foreground">
+        <div data-motion-copy className="lg:sticky lg:top-28">
+          <span className="eyebrow">FAQ</span>
+          <h2 className="font-display display-lg mt-5 text-foreground">
             Clear answers before your visit.
-          </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="body-copy mt-5 text-lg">
+          </h2>
+          <p className="body-copy mt-5 text-lg">
             Common questions about appointments, timings, insurance, and patient access.
-          </motion.p>
+          </p>
           <Button className="mt-8" asChild><Link href="/contact">Contact Us</Link></Button>
         </div>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+        <div data-motion-item>
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="card-surface overflow-hidden px-6">
@@ -39,8 +39,8 @@ export function FAQ() {
               </AccordionItem>
             ))}
           </Accordion>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }

@@ -2,8 +2,6 @@ import type { Metadata } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 
-import { Header } from "@/components/layout/header"
-import { Footer } from "@/components/layout/footer"
 import { siteConfig } from "@/config/site"
 
 const inter = Inter({
@@ -74,13 +72,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
-      <body
-        className={`${inter.variable} ${jetBrainsMono.variable} antialiased min-h-screen flex flex-col`}
-      >
+      <body className={`${inter.variable} ${jetBrainsMono.variable} min-h-screen antialiased`}>
         {/* Skip to main content link for accessibility */}
         <a
           href="#main-content"
@@ -89,13 +85,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <Header />
-
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-
-        <Footer />
+        {children}
 
         {/* Structured Data */}
         <script

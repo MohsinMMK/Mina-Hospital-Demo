@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Phone, Calendar, Clock, Shield, Activity, Users, HeartPulse } from "lucide-react"
 
+import { MotionSection } from "@/components/motion/motion-section"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
 
@@ -18,27 +19,27 @@ const dashboardRows = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0b0d] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(0,82,255,0.22),transparent_30%),radial-gradient(circle_at_20%_80%,rgba(255,255,255,0.08),transparent_28%)]" />
+    <MotionSection motion="hero" className="relative overflow-hidden bg-[#0a0b0d] text-white">
+      <div data-motion-backdrop className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(0,82,255,0.22),transparent_30%),radial-gradient(circle_at_20%_80%,rgba(255,255,255,0.08),transparent_28%)]" />
       <div className="container-page relative grid min-h-[calc(100vh-104px)] items-center gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="animate-fade-in-up">
-          <span className="eyebrow bg-[#16181c] text-white">
+        <div>
+          <span data-motion-copy className="eyebrow bg-[#16181c] text-white">
             <span className="h-2 w-2 rounded-full bg-primary" /> 24/7 hospital care
           </span>
-          <h1 className="font-display display-mega mt-8 max-w-4xl text-white">
+          <h1 data-motion-copy className="font-display display-mega mt-8 max-w-4xl text-white">
             MINA specialist healthcare for Hyderabad families.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#a8acb3]">
+          <p data-motion-copy className="mt-6 max-w-2xl text-lg leading-8 text-[#a8acb3]">
             MINA Super & Multi Speciality Hospitals combines senior doctors, modern diagnostics, and compassionate care across Mehdipatnam and Attapur.
           </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <div data-motion-copy className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Button size="xl" asChild>
               <Link href="/book-appointment">
                 <Calendar className="h-5 w-5" />
                 Book Appointment
               </Link>
             </Button>
-            <Button size="xl" variant="claySecondaryOnBlue" asChild>
+            <Button size="xl" variant="outlineOnDark" asChild>
               <a href={`tel:${siteConfig.contact.emergencyPhone.replace(/\s/g, "")}`}>
                 <Phone className="h-5 w-5" />
                 Call Emergency
@@ -46,8 +47,8 @@ export function Hero() {
             </Button>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {trustIndicators.map((item, index) => (
-              <div key={item.label} className="animate-fade-in-up rounded-3xl border border-white/10 bg-white/[0.03] p-4" style={{ animationDelay: `${250 + index * 80}ms` }}>
+            {trustIndicators.map((item) => (
+              <div data-motion-item key={item.label} className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
                 <item.icon className="mb-4 h-5 w-5 text-primary" />
                 <p className="font-number text-xl font-medium text-white">{item.value}</p>
                 <p className="mt-1 text-sm text-[#a8acb3]">{item.label}</p>
@@ -56,8 +57,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative hidden min-h-[560px] animate-fade-in-up lg:block" style={{ animationDelay: "200ms" }}>
-          <div className="dark-card absolute right-8 top-8 w-[430px] p-8 shadow-2xl">
+        <div data-motion-parallax className="relative hidden min-h-[560px] lg:block">
+          <div data-motion-item className="dark-card absolute right-8 top-8 w-[430px] p-8 shadow-2xl">
             <div className="mb-8 flex items-center justify-between">
               <div>
                 <p className="text-sm text-[#a8acb3]">MINA care dashboard</p>
@@ -77,7 +78,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="dark-card absolute bottom-14 left-0 w-[330px] -rotate-3 p-6 shadow-2xl">
+          <div data-motion-item className="dark-card absolute bottom-14 left-0 w-[330px] -rotate-3 p-6 shadow-2xl">
             <p className="text-sm text-[#a8acb3]">Next appointment</p>
             <div className="mt-5 flex items-center gap-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary">
@@ -90,13 +91,13 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="dark-card absolute bottom-0 right-0 w-[280px] rotate-2 p-6 shadow-2xl">
+          <div data-motion-item className="dark-card absolute bottom-0 right-0 w-[280px] rotate-2 p-6 shadow-2xl">
             <p className="text-sm text-[#a8acb3]">Patient satisfaction</p>
             <p className="font-number mt-4 text-5xl font-medium text-white">4.9</p>
             <p className="mt-2 text-sm text-[#a8acb3]">Across specialist visits</p>
           </div>
         </div>
       </div>
-    </section>
+    </MotionSection>
   )
 }
